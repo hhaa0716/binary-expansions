@@ -1,0 +1,5 @@
+Profiles: 57 word/profile pairs: 933774 inequalities: 2801322
+Single-defect samples: 114 absolute slack below 2^-32.
+Reflected tent cycles with exact remainder: 78
+Two-orbit mixtures with verified lower bound: 616
+All checks passed.

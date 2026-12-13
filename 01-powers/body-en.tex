@@ -1,0 +1,212 @@
+\PaperTitle{Binary Block Counts in Powers~of~Lacunary~Series}
+{Let \(x=\sum_{i\ge1}2^{-u_i}\), where the positive integer exponents satisfy \(u_{i+1}/u_i\ge\lambda>1\). Write \(B\) for the number of ones among the first \(N\) binary digits of \(x\). For every fixed \(d\ge1\), we count occurrences of any fixed word containing a one in the first \(N\) digits of \(x^d\), with error \(O(B^{d-1})\). The leading coefficient is the number of occurrences in the zero-padded binary expansion of \(d!\), divided by \(d!\). This determines the constant in a question of Rivoal on powers of the Kempner number. For cubes we obtain the coefficient \(1/3\) for the number of ones and \(1/6\) for occurrences of \(11\). We also obtain a sharp upper bound for polynomial values at arbitrary inputs and exact counts of \(1\) and \(11\) for a lacunary cube at dyadic lengths.}
+{binary expansions, digit sums, lacunary series, block counts, carries}
+
+\section{Counting words in polynomial values}\label{sec:main}
+
+For \(y\in\mathbb R\), let \(B_N(y)\) count the ones in the first \(N\) binary digits of the fractional part of \(y\). We use the terminating expansion at dyadic rationals. For a nonempty binary word \(w\), let \(C_N(w;y)\) count occurrences lying wholly within those digits, with overlaps allowed. Write \(s_2(m)\) for the number of ones in the binary expansion of a nonnegative integer \(m\), with \(s_2(0)=0\).
+
+Consider a series with Hadamard gaps,
+\begin{equation}\label{eq:gap}
+ x=\sum_{i\ge1}2^{-u_i},\qquad
+ u_i\in\mathbb Z_{>0},\qquad u_{i+1}\ge\lambda u_i
+ \quad(\lambda>1).
+\end{equation}
+Then \(B=B_N(x)=\#\{i:u_i\le N\}\) tends to infinity and is \(O_\lambda(\log(N+1))\). Cubing \(x\) gives six ordered products for each triple of distinct indices. At a position isolated from other contributions, the coefficient \(6=(110)_2\) gives two ones and one occurrence of \(11\). Among the \(\binom B3\) triples, we isolate all but \(O_\lambda(B^2)\) in this way and show that the remaining terms change both counts by at most \(O_\lambda(B^2)\).
+
+More generally, for \(w\) containing at least one \(1\), let \(c_w(m)\) count its occurrences in the binary expansion of \(m\) padded with zeros indefinitely on both sides. This count is finite and \(c_1(m)=s_2(m)\). Padding matters, for instance \(c_{011}(6)=1\).
+
+\begin{theorem}\label{thm:main}
+Let \(P\in\mathbb Z_{\ge0}[X]\) have degree \(d\ge1\) and leading coefficient \(a\). For \(x\) as in \eqref{eq:gap} and every fixed word \(w\) containing a \(1\),
+\begin{equation}\label{eq:main}
+ C_N(w;P(x))=c_w(a\,d!)\binom Bd+O_{\lambda,P,w}(B^{d-1})
+ \qquad(N\to\infty).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:powers}
+ B_N(x^d)=\frac{s_2(d!)}{d!}B^d+O_{\lambda,d}(B^{d-1}).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:cubes}
+Under \eqref{eq:gap},
+\begin{equation}\label{eq:cubes}
+ B_N(x^3)=\tfrac13 B^3+O_\lambda(B^2),\qquad
+ C_N(11;x^3)=\tfrac16 B^3+O_\lambda(B^2).
+\end{equation}
+Consequently \(x^3\) contains infinitely many occurrences of \(11\) of asymptotic density zero, whereas \(x\) contains only finitely many.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:main} with \(P(X)=X^3\) and the two words \(1\) and \(11\). The bound on \(B\) gives the density assertion. The differences \(u_{i+1}-u_i\) tend to infinity.
+\end{proof}
+
+\subsection{Two classical sequences of exponents}
+
+With the starting indices used in \cite[p.~102]{Rivoal}, put
+\[
+ K=\sum_{i\ge1}2^{-2^i},\qquad
+ F=\sum_{i\ge2}2^{-F_i},\qquad
+ F_1=F_2=1,\quad F_{i+2}=F_{i+1}+F_i .
+\]
+The first terms are \(1/4\) and \(1/2\), respectively. Thus \(K\) is the Kempner number of \cite{Adamczewski} minus \(1/2\). Bailey, Borwein, Crandall and Pomerance \cite{BBCP} posed a question about the square of the Fibonacci series. Rivoal \cite[Theorem~4]{Rivoal} proved the asymptotics for the squares of both series. In the remarks immediately following that theorem he suggested, on numerical grounds, the coefficient \(1/d!\) for the higher powers in the corresponding logarithmic scales.
+
+Writing \(\varphi=(1+\sqrt5)/2\), the two scales are \(L_K(N)=\log_2 N\) and \(L_F(N)=\log_\varphi N\). In both cases \(B_N(y)=L_y(N)+O(1)\) for \(y\in\{K,F\}\), using \(F_i=(\varphi^i-(-\varphi)^{-i})/\sqrt5\). The consecutive ratios of the exponents are \(2\) for \(K\) and at least \(3/2\) for \(F\). Hence \eqref{eq:powers} gives
+\begin{equation}\label{eq:riv}
+ B_N(y^d)=\frac{s_2(d!)}{d!}L_y(N)^d+
+ O_d\big((\log N)^{d-1}\big),\qquad y\in\{K,F\}.
+\end{equation}
+The formula recovers the proved square case. For \(d\ge3\), the integer \(d!\) is divisible by \(3\), so \(s_2(d!)>1\). The leading coefficient then differs from the proposed value.
+
+Rivoal later asked explicitly in \cite[p.~60]{Rivoal09} whether the constant for \(K_0=\sum_{i\ge0}2^{-2^i}=K+1/2\) is \(1/d!\). Theorem~\ref{thm:main} applies directly to \(K_0\), whose first \(N\) digits contain \(B_N(K)+1\) ones. Its constant in the scale \((\log_2 N)^d\) is again \(s_2(d!)/d!\).
+
+Isolated factorial coefficients occur in Knight's proof of transcendence \cite{Knight}, as presented in \cite[\S2]{Adamczewski}. Lehr, Shallit and Tromp \cite{LST} studied representations by powers of two in their work on automatic expansions. For polynomial values at specially chosen integers, Hare, Laishram and Stoll \cite{HLS} use exponents with distinct sums up to permutation to separate the digit blocks of multinomial coefficients. We allow collisions among the sums of exponents. The counting argument below isolates a family of distinct sums large enough to give the main term for every sequence satisfying \eqref{eq:gap}. It also bounds the total number of digit positions that the remaining contributions can alter.
+
+\section{Separation of sums and the effect of carries}\label{sec:proof}
+
+\begin{lemma}\label{lem:carry}
+Let \(G,Y\) be nonnegative integers. If the binary expansion of \(G\) contains no run of \(L\) consecutive ones, the expansions of \(G\) and \(G+Y\), padded on the left by zeros, differ in at most \((L+1)s_2(Y)\) places.
+\end{lemma}
+
+\begin{proof}
+Number bit positions from zero at the right. A carry entering position \(j\) requires a \(1\) of \(Y\) among positions \(\max(0,j-L),\ldots,j-1\). Indeed, if \(j\ge L\) and all those bits of \(Y\) vanish, at least one of the corresponding bits of \(G\) is zero, which stops the incoming carry. For \(j<L\) the addition starts with no carry. Each \(1\) of \(Y\) therefore accounts for at most \(L\) possible carry destinations. A changed bit either receives a carry or lies at a \(1\) of \(Y\).
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+For any \(0\le x<1\) and \(P\) as in Theorem~\ref{thm:main}, with \(B=B_N(x)\), one has
+\begin{equation}\label{eq:upper}
+ B_N(P(x))\le \frac{s_2(a\,d!)}{d!}B^d+
+ O_P\big((B+1)^{d-1}\big).
+\end{equation}
+The coefficient of \(B^d\) is best possible.
+\end{proposition}
+
+\begin{proof}
+Choose an integer \(C\ge1\) such that \(2^C>\max_{0\le t\le1}P'(t)\). Write \(x_0=2^{-N-C}\lfloor2^{N+C}x\rfloor\). The mean value theorem gives
+\begin{equation}\label{eq:tail}
+ 0\le 2^N(P(x)-P(x_0))<1.
+\end{equation}
+In \(2^NP(x_0)\), each unordered choice of \(d\) distinct nonzero digits of \(x_0\) contributes a power of two times \(a\,d!\). Splitting the coefficient into binary digits yields at most \(s_2(a\,d!)\binom{B+C}{d}\) powers of two in total. Tuples with repeated entries and terms of lower degree contribute \(O_P((B+1)^{d-1})\) further powers. The exponents may be negative. Combining equal powers in pairs and discarding the fractional part can only decrease the number of summands. By \eqref{eq:tail}, the passage to \(\lfloor 2^NP(x)\rfloor\) adds at most one unit. Restricting its expansion to the last \(N\) bits proves \eqref{eq:upper}. Sharpness follows from \eqref{eq:main} with \(w=1\), proved next.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Retain \(C,x_0\) from the preceding proof. Let \(\ell=|w|\), and let \(b\) be the binary length of \(a\,d!\). Fix an integer \(H\) large enough that
+\begin{equation}\label{eq:H}
+ d\lambda^{-H}\le \tfrac12(1-\lambda^{-1}),\qquad
+ \tfrac12(1-\lambda^{-1})\lambda^{H-1}>2(b+\ell+2).
+\end{equation}
+Select the family \(\mathcal I\) of sets \(I=\{i_1,\dots,i_d\}\) with
+\[
+ H\le i_1<\cdots<i_d,\qquad i_{j+1}-i_j\ge H,\qquad
+ u_{i_d}\le N/(2d).
+\]
+At most \(O_{\lambda,P}(1)\) exponents lie in \((N/(2d),N+C]\). Excluding the first \(H-1\) indices and the indices in this last interval costs \(O_{\lambda,P,w}(B^{d-1})\) tuples. For \(d\ge2\), specifying one index and a second within distance \(H\) costs \(O_H(B)\) choices, with \(O_{d,P}(B^{d-2})\) choices left. Thus
+\begin{equation}\label{eq:size}
+ |\mathcal I|=\binom Bd+O_{\lambda,P,w}(B^{d-1}).
+\end{equation}
+Only \(O_{\lambda,P,w}(B^{d-1})\) ordered tuples in \(x_0^d\) lie outside the permutations of the selected sets.
+
+Put \(s(I)=\sum_{i\in I}u_i\). For distinct \(I,J\in\mathcal I\), cancel their common indices. Let \(U\) be the largest remaining exponent, say on the \(I\) side. The largest exponent left in \(J\) is at most \(U/\lambda\), and each of its other exponents is at most \(U\lambda^{-H}\) by the spacing within \(J\). By \eqref{eq:H} and \(U\ge\lambda^{H-1}\),
+\[
+ s(I)-s(J)\ge U(1-\lambda^{-1}-d\lambda^{-H})>2(b+\ell+2).
+\]
+This comparison allows additive relations among the original exponents.
+
+The contribution of the selected sets to \(2^NP(x_0)\) is the integer
+\[
+ G=\sum_{I\in\mathcal I} a\,d!\,2^{N-s(I)} .
+\]
+Since \(\lambda^{H-1}\le s(I)\le N/2\), for large \(N\) each copy of the binary expansion of \(a\,d!\) lies inside the last \(N\) bits with a margin of at least \(\ell\) on either side. The separation estimate leaves at least \(\ell\) zeros between consecutive copies. Every occurrence of \(w\) thus meets the ones of exactly one copy. The total count in these \(N\) bits is \(c_w(a\,d!)|\mathcal I|\).
+
+Finally set \(Y=\lfloor2^NP(x)\rfloor-G\). It is nonnegative. As in the proof of Proposition~\ref{prop:upper}, the remaining ordered tuples, the lower powers and \eqref{eq:tail} give \(s_2(Y)=O_{\lambda,P,w}(B^{d-1})\). Lemma~\ref{lem:carry} applies with \(L=b+1\). Each altered bit affects at most \(\ell\) starting positions, so \eqref{eq:size} gives \eqref{eq:main}. Taking \(P(X)=X^d\) and \(w=1\) yields \eqref{eq:powers}.
+\end{proof}
+
+\begin{corollary}\label{cor:mixed}
+If \(w\) contains both digits, \eqref{eq:main} holds for any \(P\in\mathbb Z[X]\) of degree \(d\ge1\) with positive leading coefficient.
+\end{corollary}
+
+\begin{proof}
+Write \(P=P_+-P_-\) with nonnegative integer coefficients, \(\deg P_+=d\), and \(P_-\) either zero or of degree at most \(d-1\). The last \(N\) bits of \(\lfloor 2^NP(x)\rfloor\) are obtained modulo \(2^N\) by subtracting \(\lfloor 2^NP_-(x)\rfloor\) and possibly one further unit from \(\lfloor 2^NP_+(x)\rfloor\). By \eqref{eq:upper} the subtrahend modulo \(2^N\) is a sum of \(O_{\lambda,P}(B^{d-1})\) powers of two, including any correction. Constant \(P_-\) requires only the possible correction.
+
+Subtracting one power of two changes a run of zeros into ones and, if the borrow terminates within the word, flips the adjacent one to zero. A mixed word can neither appear nor disappear wholly inside the constant run. Only \(O(|w|)\) starting positions at its ends or at the flipped bit can be affected. Summing the changes and using Theorem~\ref{thm:main} for \(P_+\) proves the assertion.
+\end{proof}
+\section{Exact counts for a cubic power}\label{sec:exact}
+
+The coefficient in \eqref{eq:riv} can also be checked by computing all carries for the cube of \(K\). In this section the first term of \(K\) is \(2^{-2}\).
+
+\begin{theorem}\label{thm:exact}
+For every integer \(n\ge4\),
+\begin{equation}\label{eq:exact}
+ B_{2^n}(K^3)=\frac{n^3-3n^2-7n+24}{3},
+\end{equation}
+\begin{equation}\label{eq:pairs}
+ C_{2^n}(11;K^3)=(n-3)^2+\binom{n-1}{3}+\binom{n-4}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(K=\sum_{j\ge0}4^{-2^j}\) and expand \(K^3=\sum_{m\ge1}c_m4^{-m}\) before carrying. Thus \(c_m\) counts ordered representations of \(m\) as a sum of three powers of two, allowing \(2^0\). We have \(c_1=c_2=0\), \(c_3=1\), and for \(m\ge4\),
+\[
+ c_m=\begin{cases}
+ 3,&s_2(m)=1,\\
+ 3(1+\mathbf{1}_{v\ge1})-2\mathbf{1}_{u=v+1},
+     &m=2^u+2^v,\ u>v\ge0,\\
+ 6,&s_2(m)=3,\\
+ 0,&s_2(m)>3 .
+ \end{cases}
+\]
+Indeed, for a single power the unique unordered decomposition is \(m/2+m/4+m/4\). For two powers, split either summand greater than one into equal halves. Splitting the larger one when \(u=v+1\) gives three equal summands and only one ordering. Three distinct powers give six orderings.
+
+Let \(h_m\) denote the carry from position \(m\) to position \(m-1\), so that
+\[
+ h_m=\left\lfloor\sum_{j\ge m}c_j4^{m-1-j}\right\rfloor
+     =\left\lfloor\frac{c_m+h_{m+1}}4\right\rfloor .
+\]
+Since \(c_j\le6\) and infinitely many coefficients vanish, the sum inside the first floor is strictly less than \(2\). Thus \(h_m\in\{0,1\}\), and the base-four digit at \(m\) is \(c_m+h_{m+1}-4h_m\). For \(m\ge4\),
+\begin{equation}\label{eq:rule}
+ h_m=1\quad\Longleftrightarrow\quad 1\le s_2(m)\le3 .
+\end{equation}
+Only \(c_m=3\) requires attention. Such coefficients occur at \(2^u\) and \(2^u+1\), \(u\ge2\). The coefficient at \(2^u+2\) is at least \(4\), so both positions receive and transmit a carry. The first three base-four digits are \(0,0,2\).
+
+Put \(L=n-1\). Each of the first \(2^L\) base-four digits gives two binary digits, in all \(2^n\) bits. Position \(3\) contributes one binary one. We count the rest for \(4\le m\le 2^L\), with \(\binom ij=0\) when \(0\le i<j\).
+\begin{itemize}
+\item If \(s_2(m)=1\), or \(s_2(m)=2\) and \(m\) is odd, the final digit is zero.
+\item For even \(m\) of weight two, \(m+1\) has weight three. The final digit is \(3\), except when the two exponents are consecutive, in which case it is \(1\). This contributes \(2\binom{L-1}{2}-(L-2)\) ones.
+\item For \(s_2(m)=3\), the digit is \(2\) for even \(m\) and \(3\) for odd \(m\), contributing \(\binom L3+\binom{L-1}2\) ones.
+\item A zero coefficient contributes a one exactly when \(h_{m+1}=1\). Let \(k=s_2(m+1)\) and let \(t\) count its trailing zeros. By \eqref{eq:rule}, \(k\in\{1,2,3\}\), and we need \(s_2(m)=k-1+t\ge4\). Thus \(t\ge5-k\). Choosing the \(k\) bit positions of \(m+1\) gives respectively \(L-3,\binom{L-3}2,\binom{L-2}3\) choices. The endpoint \(m=2^L\) has already been counted in the first case.
+\end{itemize}
+Adding these four contributions and the one from position \(3\), then substituting \(L=n-1\), gives \eqref{eq:exact}.
+
+For \eqref{eq:pairs}, a pair within a single base-four digit occurs precisely at a digit \(3\). The two cases of weights two and three above give
+\(\binom{L-1}2-(L-2)+\binom{L-1}2=(L-2)^2\)
+such pairs. A pair across a boundary requires an odd digit at \(m-1\) and a digit \(2\) or \(3\) at \(m\). Position \(3\) has a zero to its left. For \(m\ge4\), every \(m\) of weight three works. Indeed, for odd \(m\), the index \(m-1\) is even of weight two. For even \(m\), the index \(m-1\) is odd of weight at least three, hence its digit is \(3\) or, by the carry from \(m\), \(1\). This gives \(\binom L3\) pairs. The only other candidates are \(m=2^u+2^v\) with \(u\ge v+2\) and \(v\ge1\). Now \(m-1\) is odd of weight \(1+v\), so its digit is odd exactly when \(v\ge2\). The two nonconsecutive exponents in \(\{2,\ldots,L-1\}\) give \(\binom{L-3}2\) further pairs. This proves \eqref{eq:pairs}.
+\end{proof}
+
+\section{Reproducible counts}\label{sec:checks}
+
+Table~\ref{tab:cubes} records finite counts from the accompanying program \mbox{\path{../checks/verify_cubes.py}}. It uses only integer arithmetic for the counts. To certify a prefix of \(y^3\) for \(y=K,F\), the program takes the first \(N+5\) digits of \(y\) as a lower endpoint and adds \(2^{-N-5}\) to obtain the upper endpoint. It cubes each endpoint by enumerating nondecreasing triples of indices with multiplicities \(1,3,6\). Each collision of two bits at position \(j\) moves a single bit to \(j-1\). The two cubes agree at every position through \(N\) for every row of the table, which certifies the counts by monotonicity.
+
+\begin{table}[htbp]
+\centering
+\caption{Binary counts at \(N=2^n\). The last column counts overlapping pairs.}
+\label{tab:cubes}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(y\)& \(n\)& \(B_N(y)\)& \(B_N(y^3)\)& \(C_N(11;y^3)\)\\
+\midrule
+\(K\)&20&20&\(2\,228\)&\(1\,378\)\\
+\(F\)&20&29&\(4\,818\)&\(1\,974\)\\
+\(K\)&50&50&\(39\,058\)&\(21\,668\)\\
+\(F\)&50&72&\(102\,385\)&\(46\,455\)\\
+\(K\)&80&80&\(164\,088\)&\(87\,858\)\\
+\(F\)&80&115&\(449\,534\)&\(211\,107\)\\
+\(K\)&120&120&\(561\,328\)&\(294\,178\)\\
+\(F\)&120&173&\(1\,594\,028\)&\(763\,998\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program also compares the sparse calculation with direct integer cubing on \(520\) shorter prefixes. It checks \eqref{eq:exact} and \eqref{eq:pairs} at each integer \(4\le n\le120\) by counting the occupied positions in the longest certified prefix. The proofs in Sections~\ref{sec:proof} and \ref{sec:exact} are independent of these checks.
+
+\FloatBarrier
+\input{refs.tex}

@@ -1,0 +1,211 @@
+\PaperTitle{稀疏级数幂的二进制短词计数}
+{设 \(x=\sum_{i\ge1}2^{-u_i}\)，其中正整数指数满足 \(u_{i+1}/u_i\ge\lambda>1\)。记 \(x\) 的二进制小数前 \(N\) 位中数字 \(1\) 的个数为 \(B\)。对任意固定的正整数 \(d\) 和含有数字 \(1\) 的二进制短词，我们给出该词在 \(x^d\) 的前 \(N\) 位小数中出现次数的渐近公式，误差为 \(O(B^{d-1})\)。其中 \(B^d\) 的系数等于该词在 \(d!\) 的二进制表示两端补零后出现的次数除以 \(d!\)。这就确定了 Rivoal 关于 Kempner 数各次幂的问题中的常数。对三次幂，数字 \(1\) 和短词 \(11\) 的计数主项系数分别为 \(1/3\) 和 \(1/6\)。我们还证明了适用于任意输入的多项式值数位计数最优上界。对一个具体的稀疏级数，当考察的位数为二的幂时，我们还给出其三次幂中 \(1\) 和 \(11\) 的精确计数公式。}
+{二进制展开，数位和，稀疏级数，短词计数，进位}
+
+\section{多项式值的短词计数}\label{sec:main}
+
+对 \(y\in\mathbb R\)，记其小数部分的二进制展开前 \(N\) 位中数字 \(1\) 的个数为 \(B_N(y)\)。对分母为二的幂的有理数，取以无穷多个零结尾的展开。给定非空二进制词 \(w\)，记 \(C_N(w;y)\) 为 \(w\) 完整地出现在这 \(N\) 位中的次数，允许重叠。对非负整数 \(m\)，记 \(s_2(m)\) 为其二进制表示中 \(1\) 的个数，约定 \(s_2(0)=0\)。
+
+考虑满足 Hadamard 间隙条件的级数
+\begin{equation}\label{eq:gap}
+ x=\sum_{i\ge1}2^{-u_i},\qquad
+ u_i\in\mathbb Z_{>0},\qquad u_{i+1}\ge\lambda u_i
+ \quad(\lambda>1).
+\end{equation}
+此时 \(B=B_N(x)=\#\{i:u_i\le N\}\) 随 \(N\) 趋于无穷，且 \(B=O_\lambda(\log(N+1))\)。展开 \(x^3\) 时，每组三个互异的指标对应六个有序乘积。若相应位置与其他项充分隔开，则系数 \(6=(110)_2\) 贡献两个 \(1\) 和一个 \(11\)。我们将证明，在 \(\binom B3\) 组指标中，除去 \(O_\lambda(B^2)\) 组后，其余各组都能这样分离，剩余项对两种计数的影响也只有 \(O_\lambda(B^2)\)。
+
+一般地，若 \(w\) 至少含有一个 \(1\)，记 \(c_w(m)\) 为在 \(m\) 的二进制表示两端各补无穷个零后 \(w\) 出现的次数。此计数有限，且 \(c_1(m)=s_2(m)\)。补零会影响计数，例如 \(c_{011}(6)=1\)。
+
+\begin{theorem}\label{thm:main}
+设 \(P\in\mathbb Z_{\ge0}[X]\) 的次数为 \(d\ge1\)，首项系数为 \(a\)。若 \(x\) 满足 \eqref{eq:gap}，则对每个固定的含有数字 \(1\) 的词 \(w\)，有
+\begin{equation}\label{eq:main}
+ C_N(w;P(x))=c_w(a\,d!)\binom Bd+O_{\lambda,P,w}(B^{d-1})
+ \qquad(N\to\infty).
+\end{equation}
+特别地，
+\begin{equation}\label{eq:powers}
+ B_N(x^d)=\frac{s_2(d!)}{d!}B^d+O_{\lambda,d}(B^{d-1}).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:cubes}
+若 \(x\) 满足 \eqref{eq:gap}，则
+\begin{equation}\label{eq:cubes}
+ B_N(x^3)=\tfrac13 B^3+O_\lambda(B^2),\qquad
+ C_N(11;x^3)=\tfrac16 B^3+O_\lambda(B^2).
+\end{equation}
+因此短词 \(11\) 在 \(x^3\) 中出现无穷多次，出现位置的渐近密度为零，而在 \(x\) 中只出现有限多次。
+\end{corollary}
+
+\begin{proof}
+在 \eqref{eq:main} 中取 \(P(X)=X^3\)，并依次取 \(w=1,11\)。由 \(B\) 的上界即得密度结论。最后注意到 \(u_{i+1}-u_i\) 趋于无穷。
+\end{proof}
+
+\subsection{两类经典的指数序列}
+
+沿用文献 \cite[第~102~页]{Rivoal} 中的求和起点，设
+\[
+ K=\sum_{i\ge1}2^{-2^i},\qquad
+ F=\sum_{i\ge2}2^{-F_i},\qquad
+ F_1=F_2=1,\quad F_{i+2}=F_{i+1}+F_i .
+\]
+两级数的首项分别为 \(1/4\) 和 \(1/2\)。这里的 \(K\) 等于文献 \cite{Adamczewski} 中的 Kempner 数减去 \(1/2\)。Bailey、Borwein、Crandall 和 Pomerance \cite{BBCP} 提出过关于上述 Fibonacci 级数平方的数位计数问题。Rivoal \cite[定理~4]{Rivoal} 证明了这两个级数平方的计数渐近式。他在该定理之后的评注中依据数值结果推测，对更高次幂，在相应的对数尺度下主项系数为 \(1/d!\)。
+
+记 \(\varphi=(1+\sqrt5)/2\)，取 \(L_K(N)=\log_2 N\)，\(L_F(N)=\log_\varphi N\)。由 \(F_i=(\varphi^i-(-\varphi)^{-i})/\sqrt5\) 可知，对 \(y\in\{K,F\}\) 均有 \(B_N(y)=L_y(N)+O(1)\)。相邻指数之比在 \(K\) 中为 \(2\)，在 \(F\) 中至少为 \(3/2\)。故由 \eqref{eq:powers} 得
+\begin{equation}\label{eq:riv}
+ B_N(y^d)=\frac{s_2(d!)}{d!}L_y(N)^d+
+ O_d\big((\log N)^{d-1}\big),\qquad y\in\{K,F\}.
+\end{equation}
+当 \(d=2\) 时，上式给出已证的平方情形。当 \(d\ge3\) 时，因 \(3\mid d!\)，故 \(s_2(d!)>1\)，此时主项系数与上述推测不同。
+
+Rivoal 后来在文献 \cite[第~60~页]{Rivoal09} 中明确提问，对于 \(K_0=\sum_{i\ge0}2^{-2^i}=K+1/2\)，相应常数是否为 \(1/d!\)。由于 \(B_N(K_0)=B_N(K)+1\)，直接对 \(K_0\) 应用定理~\ref{thm:main} 可知，\((\log_2 N)^d\) 的系数仍为 \(s_2(d!)/d!\)。
+
+Knight 的超越性证明 \cite{Knight} 已经用到孤立的阶乘系数，参见 \cite[第~2~节]{Adamczewski}。Lehr、Shallit 和 Tromp \cite{LST} 在研究自动序列生成的数位展开时，考察了整数表示为若干个二的幂之和的方式。Hare、Laishram 和 Stoll \cite{HLS} 在研究特殊整数处的多项式值时，选取了一组指数，使给定项数的指数和在不计排列时表示唯一，从而将多项系数对应的数位块彼此分离。这里允许不同的指标集合给出相同的指数和。下节将从满足 \eqref{eq:gap} 的任意序列中选出足以确定主项的一族互异指数和，并控制其余项能改变的数位总数。
+
+\section{指数和的分离与进位的影响}\label{sec:proof}
+
+\begin{lemma}\label{lem:carry}
+设 \(G,Y\) 为非负整数。若 \(G\) 的二进制表示中没有连续的 \(L\) 个 \(1\)，则将 \(G\) 和 \(G+Y\) 的二进制表示左端补零后，两者至多在 \((L+1)s_2(Y)\) 个位置上不同。
+\end{lemma}
+
+\begin{proof}
+从右向左将各位从零开始编号。若有进位进入第 \(j\) 位，则 \(Y\) 在第 \(\max(0,j-L),\ldots,j-1\) 位中必有一个 \(1\)。事实上，当 \(j\ge L\) 时，若 \(Y\) 在这些位上均为零，则 \(G\) 在其中至少有一位为零，可以截断进位。当 \(j<L\) 时，利用最低位没有传入的进位即可。因此 \(Y\) 的每个 \(1\) 至多对应 \(L\) 个可能接收进位的位置。每个发生变化的位置或者接收了进位，或者在 \(Y\) 中为 \(1\)。
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+任取 \(0\le x<1\)，设 \(P\) 如定理~\ref{thm:main} 所述，记 \(B=B_N(x)\)。则
+\begin{equation}\label{eq:upper}
+ B_N(P(x))\le \frac{s_2(a\,d!)}{d!}B^d+
+ O_P\big((B+1)^{d-1}\big).
+\end{equation}
+其中 \(B^d\) 的系数不能减小。
+\end{proposition}
+
+\begin{proof}
+取整数 \(C\ge1\) 使 \(2^C>\max_{0\le t\le1}P'(t)\)。令 \(x_0=2^{-N-C}\lfloor2^{N+C}x\rfloor\)。由中值定理，
+\begin{equation}\label{eq:tail}
+ 0\le 2^N(P(x)-P(x_0))<1.
+\end{equation}
+在 \(2^NP(x_0)\) 的展开式中，每从 \(x_0\) 的非零数位中无序选取 \(d\) 个不同位置，就得到一项 \(a\,d!\) 乘以二的某次幂。按二进制拆开系数后，这些项合计至多给出 \(s_2(a\,d!)\binom{B+C}{d}\) 个二的幂。含重复指标的元组和低次项再给出 \(O_P((B+1)^{d-1})\) 个二的幂。这里允许幂指数为负。将相同的幂两两合并，再舍去小数部分，项数只会减少或不变。由 \eqref{eq:tail}，改取 \(\lfloor 2^NP(x)\rfloor\) 时至多再加一。只看其最低 \(N\) 位即得 \eqref{eq:upper}。下文证明的 \eqref{eq:main} 在 \(w=1\) 时说明主项系数最优。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+沿用上一个证明中的 \(C,x_0\)。令 \(\ell=|w|\)，\(b\) 为 \(a\,d!\) 的二进制位数。固定充分大的正整数 \(H\)，使
+\begin{equation}\label{eq:H}
+ d\lambda^{-H}\le \tfrac12(1-\lambda^{-1}),\qquad
+ \tfrac12(1-\lambda^{-1})\lambda^{H-1}>2(b+\ell+2).
+\end{equation}
+取满足下列条件的指标集合 \(I=\{i_1,\dots,i_d\}\) 所成的族 \(\mathcal I\)，即
+\[
+ H\le i_1<\cdots<i_d,\qquad i_{j+1}-i_j\ge H,\qquad
+ u_{i_d}\le N/(2d).
+\]
+落入 \((N/(2d),N+C]\) 的指数至多有 \(O_{\lambda,P}(1)\) 个。排除前 \(H-1\) 个指标及落入上述区间的指数所对应的指标，至多损失 \(O_{\lambda,P,w}(B^{d-1})\) 个元组。当 \(d\ge2\) 时，选定一个指标及与其相距不超过 \(H\) 的另一个指标有 \(O_H(B)\) 种选择，余下各指标有 \(O_{d,P}(B^{d-2})\) 种选法。因此
+\begin{equation}\label{eq:size}
+ |\mathcal I|=\binom Bd+O_{\lambda,P,w}(B^{d-1}).
+\end{equation}
+在 \(x_0^d\) 的展开中，除所选各集合的排列外，只剩 \(O_{\lambda,P,w}(B^{d-1})\) 个有序元组。
+
+记 \(s(I)=\sum_{i\in I}u_i\)。对不同的 \(I,J\in\mathcal I\)，约去公共指标。设余下最大的指数为 \(U\)，不妨设它来自 \(I\)。此时 \(J\) 中余下的最大指数至多为 \(U/\lambda\)，再由 \(J\) 内部的指标间距可知，其他各指数均不超过 \(U\lambda^{-H}\)。由 \eqref{eq:H} 和 \(U\ge\lambda^{H-1}\) 得
+\[
+ s(I)-s(J)\ge U(1-\lambda^{-1}-d\lambda^{-H})>2(b+\ell+2).
+\]
+此比较允许原指数序列中存在加法关系。
+
+所选集合对 \(2^NP(x_0)\) 的贡献为整数
+\[
+ G=\sum_{I\in\mathcal I} a\,d!\,2^{N-s(I)} .
+\]
+由 \(\lambda^{H-1}\le s(I)\le N/2\) 可知，当 \(N\) 充分大时，\(a\,d!\) 的二进制表示的每个副本均落在最低 \(N\) 位内，且距两端至少各有 \(\ell\) 位。上面的分离估计保证相邻副本之间至少隔着 \(\ell\) 个零。因此每个出现的 \(w\) 恰好与一个副本中的 \(1\) 相交。在这 \(N\) 位中，\(w\) 总共出现 \(c_w(a\,d!)|\mathcal I|\) 次。
+
+最后令 \(Y=\lfloor2^NP(x)\rfloor-G\)，则 \(Y\ge0\)。与命题~\ref{prop:upper} 的证明相同，由剩余的有序元组、低次项及 \eqref{eq:tail} 得 \(s_2(Y)=O_{\lambda,P,w}(B^{d-1})\)。在引理~\ref{lem:carry} 中取 \(L=b+1\)。每个改变的数位至多影响 \(\ell\) 个起始位置，故由 \eqref{eq:size} 得 \eqref{eq:main}。再取 \(P(X)=X^d\) 和 \(w=1\) 即得 \eqref{eq:powers}。
+\end{proof}
+
+\begin{corollary}\label{cor:mixed}
+若 \(w\) 同时含有 \(0\) 和 \(1\)，则 \eqref{eq:main} 对任意次数 \(d\ge1\)、首项系数为正的 \(P\in\mathbb Z[X]\) 仍成立。
+\end{corollary}
+
+\begin{proof}
+写 \(P=P_+-P_-\)，其中 \(P_+,P_-\) 的系数均为非负整数，\(\deg P_+=d\)，而 \(P_-\) 为零或次数不超过 \(d-1\)。在模 \(2^N\) 意义下，从 \(\lfloor 2^NP_+(x)\rfloor\) 减去 \(\lfloor 2^NP_-(x)\rfloor\)，必要时再减一，就得到 \(\lfloor 2^NP(x)\rfloor\) 的最低 \(N\) 位。由 \eqref{eq:upper}，包括可能的修正项在内，减数模 \(2^N\) 可写成 \(O_{\lambda,P}(B^{d-1})\) 个二的幂之和。若 \(P_-\) 为常数，只需考虑修正项。
+
+每减去一个二的幂，会将一段连续的零改为一。若借位在这 \(N\) 位内终止，还会将相邻的一个 \(1\) 改为 \(0\)。同时含有两种数字的词不可能在整段相同数字的内部出现或消失。因此只有在这段数字的两端或被翻转的单个位附近的 \(O(|w|)\) 个起始位置受到影响。将各步的变化相加，再对 \(P_+\) 应用定理~\ref{thm:main} 即得结论。
+\end{proof}
+
+\section{三次幂的精确计数公式}\label{sec:exact}
+
+对 \(K\) 的三次幂还可以逐位确定所有进位，从而独立验证 \eqref{eq:riv} 的主项系数。本节仍以 \(2^{-2}\) 为 \(K\) 的首项。
+
+\begin{theorem}\label{thm:exact}
+对每个整数 \(n\ge4\)，有
+\begin{equation}\label{eq:exact}
+ B_{2^n}(K^3)=\frac{n^3-3n^2-7n+24}{3},
+\end{equation}
+\begin{equation}\label{eq:pairs}
+ C_{2^n}(11;K^3)=(n-3)^2+\binom{n-1}{3}+\binom{n-4}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+将 \(K\) 写成 \(\sum_{j\ge0}4^{-2^j}\)，在进位前展开 \(K^3=\sum_{m\ge1}c_m4^{-m}\)。于是 \(c_m\) 等于将 \(m\) 表示为三个二的幂之和的有序表示数，其中允许 \(2^0\)。容易得到 \(c_1=c_2=0\)，\(c_3=1\)。当 \(m\ge4\) 时，
+\[
+ c_m=\begin{cases}
+ 3,&s_2(m)=1,\\
+ 3(1+\mathbf{1}_{v\ge1})-2\mathbf{1}_{u=v+1},
+     &m=2^u+2^v,\ u>v\ge0,\\
+ 6,&s_2(m)=3,\\
+ 0,&s_2(m)>3 .
+ \end{cases}
+\]
+事实上，若 \(m\) 是二的幂，则唯一的无序分解为 \(m/2+m/4+m/4\)。若 \(m\) 为两个不同的二的幂之和，可任选其中一个大于一的加数平分。当 \(u=v+1\) 且平分较大的加数时，三个加数相同，只有一种排列。三个不同的二的幂则有六种排列。
+
+记从第 \(m\) 位传向第 \(m-1\) 位的进位为 \(h_m\)，则
+\[
+ h_m=\left\lfloor\sum_{j\ge m}c_j4^{m-1-j}\right\rfloor
+     =\left\lfloor\frac{c_m+h_{m+1}}4\right\rfloor .
+\]
+由于 \(c_j\le6\) 且有无穷多个系数为零，第一个取整符号内的和严格小于 \(2\)。故 \(h_m\in\{0,1\}\)，第 \(m\) 个四进制数位为 \(c_m+h_{m+1}-4h_m\)。当 \(m\ge4\) 时，
+\begin{equation}\label{eq:rule}
+ h_m=1\quad\Longleftrightarrow\quad 1\le s_2(m)\le3 .
+\end{equation}
+只需讨论 \(c_m=3\) 的情形。这些位置恰为 \(2^u\) 和 \(2^u+1\)，其中 \(u\ge2\)。由于第 \(2^u+2\) 位的系数至少为 \(4\)，前述两个位置均接收并传出进位。最初三个四进制数位依次为 \(0,0,2\)。
+
+令 \(L=n-1\)。前 \(2^L\) 个四进制数位每位对应两个二进制数位，共 \(2^n\) 位。第 \(3\) 个四进制数位贡献一个二进制的 \(1\)。下面统计 \(4\le m\le 2^L\) 的贡献，约定 \(0\le i<j\) 时 \(\binom ij=0\)。
+\begin{itemize}
+\item 当 \(s_2(m)=1\)，或 \(s_2(m)=2\) 且 \(m\) 为奇数时，进位后的数位为零。
+\item 当 \(s_2(m)=2\) 且 \(m\) 为偶数时，\(s_2(m+1)=3\)。若两个幂指数相邻，则进位后的数位为 \(1\)，否则为 \(3\)。这类位置共贡献 \(2\binom{L-1}{2}-(L-2)\) 个 \(1\)。
+\item 当 \(s_2(m)=3\) 时，若 \(m\) 为偶数，则数位为 \(2\)，若 \(m\) 为奇数，则数位为 \(3\)。共贡献 \(\binom L3+\binom{L-1}2\) 个 \(1\)。
+\item 系数为零的位置恰在 \(h_{m+1}=1\) 时贡献一个 \(1\)。记 \(k=s_2(m+1)\)，\(t\) 为 \(m+1\) 的二进制表示末尾连续零的个数。由 \eqref{eq:rule}，\(k\in\{1,2,3\}\)，又需 \(s_2(m)=k-1+t\ge4\)，故 \(t\ge5-k\)。选取 \(m+1\) 中 \(k\) 个 \(1\) 的位置，依次得到 \(L-3,\binom{L-3}2,\binom{L-2}3\) 种选法。端点 \(m=2^L\) 已归入第一类。
+\end{itemize}
+将这四类贡献与第 \(3\) 位贡献的一个 \(1\) 相加，代入 \(L=n-1\) 后即得 \eqref{eq:exact}。
+
+为证 \eqref{eq:pairs}，先数落在单个四进制数位内的 \(11\)。这种情形恰好对应数位 \(3\)。由上面 \(s_2(m)=2,3\) 两类的计算可知，共有 \(\binom{L-1}2-(L-2)+\binom{L-1}2=(L-2)^2\) 个。跨越相邻两位的 \(11\) 则要求第 \(m-1\) 位为奇数，第 \(m\) 位为 \(2\) 或 \(3\)。第 \(3\) 位左侧为零。当 \(m\ge4\) 时，每个满足 \(s_2(m)=3\) 的 \(m\) 都符合要求。事实上，若 \(m\) 为奇数，则 \(m-1\) 为偶数且 \(s_2(m-1)=2\)。若 \(m\) 为偶数，则 \(m-1\) 为奇数且 \(s_2(m-1)\ge3\)，第 \(m-1\) 位或为 \(3\)，或因收到第 \(m\) 位的进位而为 \(1\)。这就得到 \(\binom L3\) 个 \(11\)。余下只需考察 \(m=2^u+2^v\)，其中 \(u\ge v+2\) 且 \(v\ge1\)。此时 \(m-1\) 为奇数，\(s_2(m-1)=1+v\)，故第 \(m-1\) 位为奇数当且仅当 \(v\ge2\)。在 \(\{2,\ldots,L-1\}\) 中选取两个不相邻的指数，再得 \(\binom{L-3}2\) 个 \(11\)，从而证得 \eqref{eq:pairs}。
+\end{proof}
+
+\section{计数结果的复核}\label{sec:checks}
+
+表~\ref{tab:cubes} 的各项计数由随附程序 \mbox{\path{../checks/verify_cubes.py}} 通过纯整数运算得到。对 \(y=K,F\)，程序截取 \(y\) 的前 \(N+5\) 位作为下端点，再加 \(2^{-N-5}\) 得到上端点。计算两端点的立方时，按非降顺序枚举指标三元组，并按重数 \(1,3,6\) 展开。每当两个 \(1\) 在第 \(j\) 位相遇，就合并为第 \(j-1\) 位的一个 \(1\)。对表中每一行，两端点的立方在前 \(N\) 位上逐位相同，从而由单调性确定 \(y^3\) 的前 \(N\) 位。
+
+\begin{table}[htbp]
+\centering
+\caption{\(N=2^n\) 时的二进制计数。末列统计允许重叠的相邻 \(1\) 对。}
+\label{tab:cubes}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(y\)& \(n\)& \(B_N(y)\)& \(B_N(y^3)\)& \(C_N(11;y^3)\)\\
+\midrule
+\(K\)&20&20&\(2\,228\)&\(1\,378\)\\
+\(F\)&20&29&\(4\,818\)&\(1\,974\)\\
+\(K\)&50&50&\(39\,058\)&\(21\,668\)\\
+\(F\)&50&72&\(102\,385\)&\(46\,455\)\\
+\(K\)&80&80&\(164\,088\)&\(87\,858\)\\
+\(F\)&80&115&\(449\,534\)&\(211\,107\)\\
+\(K\)&120&120&\(561\,328\)&\(294\,178\)\\
+\(F\)&120&173&\(1\,594\,028\)&\(763\,998\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+程序还对 \(520\) 个较短的前缀逐一比较稀疏计算与直接整数立方的结果，并对最长的已核准前缀中 \(1\) 的位置分段计数，对每个整数 \(4\le n\le120\) 检验 \eqref{eq:exact} 和 \eqref{eq:pairs}。第~\ref{sec:proof} 节与第~\ref{sec:exact} 节的证明均不依赖这些检验。
+
+\FloatBarrier
+\input{refs.tex}

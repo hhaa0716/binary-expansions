@@ -1,0 +1,455 @@
+\PaperTitle
+{倍增映射下最小方差的最优数位变化余项}
+{在均值给定的倍增不变概率测度中，Sturmian 测度唯一地使方差最小。对既约有理均值 \(p/q\)，本文证明方差超过最小值的部分至少为 \(\{(2^q-1)t\}\) 的前两个二进制数位不同的概率乘以 \(2^q/[12(2^q-1)^2]\)。对每个 \(p/q\)，即使只考虑均值恰为 \(p/q\) 的单条周期轨道，这个系数仍然最优。若上述概率固定为充分小的正数 \(g\)，则方差超过该线性下界部分的下确界与 \(g\,2^{-a_q/g}\) 同阶，其中 \(a_2=3\)，对 \(q\ge3\) 有 \(a_q=2\)。证明将数位 \(1\) 之间的距离与模 \(2^L-1\) 的带符号进位联系起来。本文还给出任意密度循环词中相邻两个 \(1\) 出现次数的最优下界。}
+{倍增映射，Sturmian 测度，方差，平衡词，二进制进位}
+
+\section{有理均值下的定量下界}\label{sec:intro}
+
+在 \(0\le t<1\) 上定义 \(Tt=\{2t\}\)，另设 \(T1=1\)。花括号表示小数部分。对 \([0,1]\) 上的 \(T\) 不变 Borel 概率测度 \(\mu\)，记
+\[
+ m(\mu)=\int t\,d\mu,\qquad
+ \operatorname{Var}(\mu)=\int t^2\,d\mu-m(\mu)^2 .
+\]
+由 \(2t-Tt=\mathbf 1_{[1/2,1]}(t)\)，均值等于首位为 \(1\) 的概率。约定小于 \(1\) 的二进有理数采用末尾全为 \(0\) 的展开，点 \(1\) 采用全为 \(1\) 的展开。
+
+固定互素整数 \(0<p<q\)，记 \(\rho=p/q\)。取周期二进制串
+\begin{equation}\label{eq:balanced}
+ b_j=\lfloor(j+1)\rho\rfloor-\lfloor j\rho\rfloor,\qquad j\ge0 .
+\end{equation}
+将各个循环移位对应的二进制小数等权赋予质量，所得不变概率测度记为 \(S_\rho\)。沿用 Jenkinson \cite{Jenkinson} 的术语，也将有理斜率对应的测度称为 Sturmian 测度。式 \eqref{eq:balanced} 给出平衡词，即任意两个等长片段中 \(1\) 的个数至多相差一。例如，\(S_{2/5}\) 的一个周期为 \(00101\)。
+
+Jenkinson \cite[定理~1 和推论~2]{Jenkinson} 证明了在均值给定的不变测度中，Sturmian 测度是凸序下的最小元，特别地，它唯一地使方差最小。本文用一个可观测量给出方差超过最小值部分的最优下界。定义
+\[
+ \chi_q(t)=\mathbf 1_{[1/4,\,3/4)}\!\left(\{(2^q-1)t\}\right),
+ \qquad \Gamma_q(\mu)=\int\chi_q\,d\mu .
+\]
+于是 \(\Gamma_q(\mu)\) 是 \(\{(2^q-1)t\}\) 的前两位二进制小数不同的概率。
+
+\begin{theorem}\label{thm:main}
+若 \(m(\mu)=p/q\)，则
+\begin{equation}\label{eq:main}
+ \operatorname{Var}(\mu)-\operatorname{Var}(S_\rho)
+ \ \ge\ \frac{2^q}{12(2^q-1)^2}\,\Gamma_q(\mu).
+\end{equation}
+对每个既约分数 \(p/q\)，即使把 \(\mu\) 限制为均值恰等于 \(p/q\) 的单条周期轨道上的均匀测度，系数也不能增大。
+\end{theorem}
+
+乘以 \(2^q-1\) 相当于把左移 \(q\) 位后的二进制数减去原数。若一条轨道的周期整除 \(q\)，则其 \(\Gamma_q\) 为零。例如取 \(\rho=1/2\)，测度 \((\delta_0+\delta_1)/2\) 的余项为零，方差却严格大于 \(S_{1/2}\) 的方差。所以 \(\Gamma_q\) 只检测一种特定的周期偏离程度，不能充当到 \(S_\rho\) 的距离，也不能给所有其他测度提供一致为正的方差间隙。另取周期 \(0011\)，其均值为 \(1/2\)，方差为 \(1/20\)，且 \(\Gamma_2=1/2\)。此时 \eqref{eq:main} 化为 \(1/20-1/36=1/45\ge 1/54\)。
+
+还可从两体相互作用理解这个问题。对循环词，二阶矩是数位 \(1\) 的密度与平均相互作用能的仿射组合，其中距离 \(r\) 对应的势为 \(2^{-r}\)。一维格点上凸排斥势的能量极小化可追溯到 Hubbard \cite{Hubbard}。文献 \cite{VanEnter} 讨论了平衡词与逐级近邻距离近乎恒定的关系。Shi 和 Xue \cite[定理~1.2 和第~3 节]{ShiXue} 通过区块计数研究这类模型中的周期极小构型和极小化不变测度。本文进一步追踪乘数 \(2^q-1\) 引起的二进制进位，求出针对这个数位变化量的最优系数。
+
+下文先在无密度限制的有限周期上证明更强的不等式。证明利用到后面第 \(p,2p,\ldots,jp\) 个 \(1\) 的距离控制带符号的 \(2\) 的幂之间的抵消。两个小分母需要单独处理。利用目标均值两侧相邻的有理密度，可以证明即使固定均值仍能逼近最优系数。固定任意正的 \(\Gamma_q\) 时，线性下界严格成立。本文还给出当 \(\Gamma_q\) 趋于零时，两边之差的下确界的渐近量级。
+
+\section{循环词的仿射下界}\label{sec:cyclic}
+
+取长度 \(L\ge1\) 的词 \(b_0\cdots b_{L-1}\)，向两侧周期延拓。令 \(M=\sum_{i=0}^{L-1}b_i\)，\(t_i=\sum_{r\ge0}b_{i+r}2^{-r-1}\)，定义
+\[
+ K=\sum_{i=0}^{L-1} b_it_{i+1},\qquad
+ \gamma=\sum_{i=0}^{L-1}\chi_q(t_i),\qquad
+ h=2^{-q},\qquad v=\frac{h}{(1-h)^2}.
+\]
+将 \(2t_i=b_i+t_{i+1}\) 及其平方分别沿周期求和，得
+\begin{equation}\label{eq:moments}
+ \sum_{i=0}^{L-1}t_i=M,\qquad 3\sum_{i=0}^{L-1}t_i^2=M+2K .
+\end{equation}
+
+对 \(\tfrac12\le\theta\le1\)，定义线性形式 \(B_\theta=B_{p,q,\theta}\) 为
+\begin{equation}\label{eq:B}
+\begin{aligned}
+ B_\theta(M,L)
+ &=\frac{Mh}{1-h}+\theta(qM-pL)v\\
+ &\quad+\sum_{r=1}^{p-1}2^{-a_r-1}
+ \left(\frac{(2+a_r)M-rL}{1-h}+(qM-pL)v\right),
+\end{aligned}
+\end{equation}
+其中 \(a_r=\lfloor rq/p\rfloor\)。当 \(p=1\) 时，第二行的和为空。
+
+\begin{theorem}\label{thm:cyclic}
+任意循环词均满足
+\begin{equation}\label{eq:cycle}
+ K-B_\theta(M,L)\ge
+ \frac v2\min\{1-\theta,\theta-1/2\}\,\gamma .
+\end{equation}
+固定 \(p,q,\theta\) 并保持 \(B_\theta\) 不变时，\(\gamma\) 的系数最优。
+\end{theorem}
+
+为说明 \eqref{eq:B} 的来源，先构造相应的支撑直线。若 \(M=0\)，则 \(K=\gamma=0\) 且 \(B_\theta\le0\)。否则将一周期内所有 \(1\) 的位置记为 \(0\le x_1<\cdots<x_M<L\)，按 \(x_{i+M}=x_i+L\) 延拓。对 \(k\ge1\) 记 \(d_{i,k}=x_{i+k}-x_i\)。把每个 \(1\) 与其后的各个 \(1\) 配对，得
+\begin{equation}\label{eq:pairs}
+ K=\sum_{i=1}^M\sum_{k\ge1}2^{-d_{i,k}},
+ \qquad \sum_{i=1}^M d_{i,k}=kL .
+\end{equation}
+后式中每个相邻间距恰被计入 \(k\) 次。若 \(p\nmid k\)，取 \(a_k=\lfloor kq/p\rfloor\)，在 \(a_k,a_k+1\) 两点间对 \(2^{-x}\) 作线性插值。若 \(k=jp\)，取经过整数点 \(jq\) 的支撑直线。具体地，令
+\[
+ \ell_k(x)=
+ \begin{cases}
+  2^{-a_k}\big(1-(x-a_k)/2\big),&p\nmid k,\\
+  h^j\big(1-\theta(x-jq)\big),&k=jp .
+ \end{cases}
+\]
+整数点上的相邻割线斜率递增，故对所有整数 \(m\ge1\) 有 \(\ell_k(m)\le2^{-m}\)。把各条直线在 \(d_{i,k}\) 处的值相加，得到 \(M\sum_{k\ge1}\ell_k(kL/M)\)。其中 \(k=jp\) 的部分给出 \eqref{eq:B} 首行。每一类 \(k=jp+r\)，\(1\le r<p,\ j\ge0\)，由 \(a_{jp+r}=jq+a_r\) 和 \(\sum_{j\ge0}jh^j=v\) 得到次行的对应项。因此
+\begin{equation}\label{eq:res}
+ K-B_\theta(M,L)
+ =\sum_{i=1}^M\sum_{k\ge1}
+ \left(2^{-d_{i,k}}-\ell_k(d_{i,k})\right)\ge0 .
+\end{equation}
+这已证明 \(\theta=1/2,1\) 时的 \eqref{eq:cycle}。两边在 \([1/2,1]\) 的左右两半分别为仿射函数，故只需再证 \(\theta=3/4\) 的情形。
+
+\section{计入变号次数的进位估计}\label{sec:carry}
+
+设 \(M>0\)。在位置序列的一个周期上记
+\[
+ \delta_i=x_{i+p}-x_i-q,\qquad
+ Z=\sum_{i=1}^M|\delta_i|,\qquad
+ Z_b=\sum_{\substack{1\le i\le M\\|\delta_i|\ge2}}|\delta_i| .
+\]
+在 \(\delta_i\) 的循环序列中只保留 \(+1,-1\) 两类项。记所得循环序列的变号次数为 \(G\)，若剩余至多一项，约定 \(G=0\)。
+
+\begin{lemma}\label{lem:carry}
+数位变化次数满足
+\begin{equation}\label{eq:carry}
+ \gamma\le 2Z-G .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+当 \(L=1\) 时 \(\gamma=0\)。设 \(L\ge2\)，令 \(D=2^L-1\)，\(w=\sum_{i=1}^M2^{L-1-x_i}\)，则 \(t_0=w/D\)。模 \(D\) 乘以 \(2\) 对应 \(L\) 位二进制词的循环移位。因此 \((2^q-1)t_i\) 的小数部分依次给出 \((2^q-1)w\) 的模 \(D\) 余数除以 \(D\) 所得循环小数的各个移位。于是 \(\gamma\) 恰为该余数写成 \(L\) 位二进制词后的循环数位变化次数，前导零也计入。余数为零时，全零词和全一词的变化次数都为零。
+
+将指数按模 \(L\) 解释。由 \(x_i+\delta_i=x_{i+p}-q\) 及模 \(M\) 的指标置换 \(i\mapsto i+p\) 得
+\begin{equation}\label{eq:residue}
+ (2^q-1)w\equiv
+ \sum_{i=1}^M\big(2^{L-1-x_i-\delta_i}-2^{L-1-x_i}\big)\pmod D .
+\end{equation}
+当 \(\delta_i=-1\) 时，和式中的对应项为 \(+2^{L-1-x_i}\)，当 \(\delta_i=1\) 时为 \(-2^{L-2-x_i}\)。这些带符号的幂占据互异的数位，且保持循环顺序。事实上，从左计数的位置为 \(x_i+\mathbf1_{\{\delta_i=1\}}\)。两项重合只可能发生在 \(x_{i+1}=x_i+1\)、\(\delta_i=1\)、\(\delta_{i+1}=-1\) 时，但此时必有
+\[
+ \delta_{i+1}-\delta_i=x_{i+p+1}-x_{i+p}-1\ge0 .
+\]
+这与变号方向矛盾。位置序列已作周期延拓，故此论证也覆盖周期边界。
+
+先只把以上带符号的幂相加。若无此类项，就从全零词出发。否则按指数从低到高将带符号数位记为 \(\epsilon_j\in\{-1,0,1\}\)。顺序虽反转，循环变号次数 \(G\) 不变。沿循环顺序向前回溯，若严格在 \(j\) 之前的最近一个非零位为正，令 \(c_j=0\)，若为负，令 \(c_j=-1\)。则
+\[
+ b'_j=\epsilon_j+c_j-2c_{j+1}\in\{0,1\}
+\]
+给出模 \(D\) 下同一和的普通二进制表示，因为乘以 \(2^j\) 后各进位项沿周期相消。在每个三元组 \((-c_j,b'_j,-c_{j+1})\) 中计数相邻变化。零位贡献零次。非零位与前一个非零位同号时贡献两次，异号时只贡献一次。删去插入的 \(-c_j\) 不会增加变化次数，故 \(b'_j\) 所成的词至多有 \(2(Z-Z_b)-G\) 次变化。
+
+对其余 \(|\delta_i|\ge2\) 的项，沿相邻指数逐项作差，便可将每项写成 \(|\delta_i|\) 个同号的 \(2\) 的幂。模 \(D\) 加上一个幂时经过连续的 \(1\) 进位，减去一个幂时经过连续的 \(0\) 借位，均只翻转一个循环连续段。若余数为零，加法前取全零表示，减法前取全一表示。只有两端的相邻比较可能增加变化次数，补回这些项共至多增加 \(2Z_b\) 次变化。
+\end{proof}
+
+\section{距离和中的抵消}\label{sec:cancel}
+
+先设 \(q\ge3\) 且 \(4p\le 2^q-1\)。这一范围包括 \(q=3,\ p=1\) 及 \(q\ge4\) 时所有允许的 \(p\)。对 \(j\ge1\)，记
+\[
+ \sigma_{i,j}=\sum_{r=0}^{j-1}\delta_{i+rp}=d_{i,jp}-jq .
+\]
+取 \(\theta=3/4\)。为估计 \eqref{eq:res} 中 \(k=jp\) 的项，先注意到对整数 \(z\) 有
+\[
+ 2^{-z}-1+\tfrac34 z\ \ge\
+ \tfrac14 |z|+\tfrac18 |z|\mathbf1_{\{|z|\ge2\}} .
+\]
+当 \(z=-1,0,1\) 时取等号。从 \(z=\pm2\) 起，两边之差非负且沿远离零的方向逐步增大。仅对 \(j=1\) 保留额外项，得
+\begin{equation}\label{eq:retain}
+ K-B_{3/4}\ge \tfrac14\sum_{j\ge1}h^j\sum_{i=1}^M|\sigma_{i,j}|+\tfrac h8 Z_b .
+\end{equation}
+
+\begin{lemma}\label{lem:cancel}
+令 \(\beta=2ph^2/(1-h)^3\)，\(\eta=2(v-h)-2h^2\)，则
+\[
+ \sum_{j\ge1}h^j\sum_{i=1}^M|\sigma_{i,j}|
+ \ \ge\ vZ-\beta G-\eta Z_b .
+\]
+\end{lemma}
+
+\begin{proof}
+对每个起点 \(i\)，把所选 \(j\) 项的绝对值之和减去其和的绝对值，称为抵消损失。由于按重数计每个指标恰出现 \(j\) 次，无损失时全部起点的总贡献为 \(jZ\)。
+
+先将绝对值至少为 \(2\) 的项暂改为零。若有正损失，所选各项中必有正负两种符号。因此按通常指标顺序的整个区间 \([i,i+(j-1)p]\) 内必包含定义 \(G\) 时所计的一次变号。在每对变号项中紧跟前一项的单位边上作标记。所有 \(M\) 个区间合计，按重数恰经过每条标记边 \(p(j-1)\) 次，此计数也适用于多次绕行。每个起点的损失至多为 \(j\)，故暂改后的总损失至多为 \(jp(j-1)G\)。
+
+由三角不等式，恢复一项绝对值为 \(a\) 的数，损失至多增加 \(2a\)，合计至多增加 \(2jZ_b\)。当 \(j=1\) 时没有损失。当 \(j=2\) 时，新增损失可由 \(4Z_b\) 改进为 \(2Z_b\)。事实上，若恢复两项，损失至多为两项的绝对值之和。若只恢复一项，损失至多为 \(2\)，也不超过恢复项的绝对值。每个指标出现两次。按 \(h^j\) 加权求和即得结论，这里用到
+\[
+ \sum_{j\ge1} jh^j=v,\qquad
+ p\sum_{j\ge1}j(j-1)h^j=\beta,\qquad
+ 2\sum_{j\ge2}jh^j-2h^2=\eta .
+ \qedhere
+\]
+\end{proof}
+
+此时 \(\beta/v=2ph/(1-h)\le1/2\)。又 \(\eta/h=2/(1-h)^2-2-2h\) 在 \(0<h\le1/8\) 上递增，最大值为 \(71/196<1/2\)。将引理~\ref{lem:cancel} 代入 \eqref{eq:retain}，再用引理~\ref{lem:carry}，得
+\[
+ K-B_{3/4}\ \ge\ \frac v8(2Z-G)\ \ge\ \frac v8\gamma .
+\]
+至此已证上述参数范围内的 \eqref{eq:cycle}。
+
+\section{两个例外分数}\label{sec:small}
+\subsection{在 \texorpdfstring{\(2/3\)}{2/3} 处逐位取反}
+将 \(b_i\) 换成 \(1-b_i\)，则 \(t_i\) 变为 \(1-t_i\)，\(M\) 变为 \(L-M\)。由 \eqref{eq:moments}，\(K(b)=K(1-b)+2M-L\)。由 \eqref{eq:B} 得
+\[
+ \begin{aligned}
+ B_{2,3,\theta}(M,L)
+ &= M-\frac{2L}{7}+\frac{8\theta+2}{49}(3M-2L)\\
+ &= B_{1,3,3/2-\theta}(L-M,L)+2M-L .
+ \end{aligned}
+\]
+模 \(2^L-1\) 的余数变成相反数，即逐位取反，\(\gamma\) 保持不变，余数为零时也成立。\(\theta\mapsto3/2-\theta\) 不改变 \eqref{eq:cycle} 中的最小值，故 \(1/3\) 的结论推出 \(2/3\) 的结论。
+
+\subsection{在 \texorpdfstring{\(1/2\)}{1/2} 处构造沿轨道相消的不等式}
+此时 \(v=4/9\)，且 \(B_{3/4}=M-L/3\)。由 \eqref{eq:moments}，在 \(\theta=3/4\) 时，\eqref{eq:cycle} 两边之差的六倍为 \(\sum_i f(t_i)\)，其中
+\[
+ f(t)=9t^2-9t+2-\tfrac13\chi_2(t).
+\]
+为证明每个周期和非负，令 \(z(t)=\min(t,1-t)\)，并取
+\[
+ V(t)=3t(1-t)+W(z(t)),\qquad
+ W(z)=
+ \begin{cases}
+  2/3-4z,&0\le z<1/6,\\
+  -2z,&1/6\le z\le5/12,\\
+  2z-5/3,&5/12<z\le1/2 .
+ \end{cases}
+\]
+下面验证周期点上 \(f(t)-V(t)+V(Tt)\ge0\)。记 \(w=z(Tt)\)。由 \(w=\min(2z(t),1-2z(t))\)，可分为 \(z(t)=w/2\) 和 \(z(t)=(1-w)/2\) 两支。周期点的既约分母为奇数，\(w\) 也如此。定义 \(\chi_2\) 的各区间端点的既约分母为偶数，故周期点上有 \(\chi_2(t)=\chi_2(1-t)\)，只需在 \(z(t)\) 处计算指示函数。两支的差值依次为
+\[
+ \begin{aligned}
+ R_1(w)&=W(w)-W(w/2)-3w+2-\tfrac13\mathbf1_{\{w>1/6\}},\\
+ R_2(w)&=W(w)-W((1-w)/2)-1+3w-\tfrac13\mathbf1_{\{w<1/6\}} .
+ \end{aligned}
+\]
+两支在 \(\chi_2\) 中取小数部分之前的数分别为 \(3w/2\) 和 \(3(1-w)/2\)。函数 \(V\) 中的 \(3t(1-t)\) 使两支的二次项都相消。代入 \(W\) 后得到下表。
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\(w\)&\(R_1(w)\), \(z(t)=w/2\)&\(R_2(w)\), \(z(t)=(1-w)/2\)\\
+\midrule
+\([0,1/6)\)&\(2-5w\)&\(0\)\\
+\((1/6,1/3)\)&\(1-3w\)&\(0\)\\
+\((1/3,5/12)\)&\(5/3-4w\)&\(0\)\\
+\((5/12,1/2)\)&\(0\)&\(4w-5/3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+由分母条件，\(w\) 不能取 \(1/6,5/12,1/2\)。当 \(w=1/3\) 时，第一支给出 \(z(t)=1/6\)，同样被排除。第二支给出 \(z(t)=1/3\) 且 \(R_2(1/3)=0\)。因此所有可能的差值均非负。沿周期求和时 \(V\) 项相消，定理~\ref{thm:cyclic} 中的不等式至此得证。
+
+\section{从周期词到不变测度}\label{sec:measures}
+
+对平衡周期 \eqref{eq:balanced}，第 \(i\) 个 \(1\) 位于 \(x_i=\lceil iq/p\rceil-1\)，周期延拓后该式依然成立。因此每个 \(d_{i,k}\) 都是 \(kq/p\) 的向下或向上取整，\eqref{eq:res} 中各项均为零。由 \eqref{eq:moments} 得
+\[
+ \int t^2\,dS_\rho=\frac{\rho+2B_\theta(\rho,1)}{3}.
+\]
+对任意循环词，由 \eqref{eq:moments} 和 \eqref{eq:cycle} 得
+\begin{equation}\label{eq:avg}
+ \frac1L\sum_{i=0}^{L-1} t_i^2\ \ge\
+ \frac{M/L+2B_{3/4}(M/L,1)}{3}+\frac v{12}\frac{\gamma}{L}.
+\end{equation}
+右边首项关于实际密度 \(M/L\) 是仿射函数。这使得单个周期的均值可以偏离 \(\rho\)，只需在平均意义下逼近原测度。
+
+按 \(\mu\) 抽取一点，将其前 \(L\) 个二进制数位作周期延拓，记所得均匀周期测度的期望为 \(\nu_L\)。本文的编码约定使 \(T\) 对应于移位。由不变性，任一固定长度 \(k\le L\) 的词，其期望循环频率与原概率之差的绝对值至多为 \((k-1)/L\)，因为只有跨越接缝的起点才可能产生偏差。因此在符号空间上测度弱收敛。由序列空间上二进制求值映射的连续性，在 \([0,1]\) 上也有 \(\nu_L\Rightarrow\mu\)。
+
+为处理 \(\Gamma_q\) 的极限，注意 \(\chi_q\) 的每个间断点都形如 \((4j+1)/(4(2^q-1))\) 或 \((4j+3)/(4(2^q-1))\)。这些点的既约分母为偶数，因而均为非周期点。任一非周期点的各阶逆像集，包括零阶逆像在内，两两不交且具有相同的 \(\mu\) 质量，故其单点质量为零。由此得 \(\Gamma_q(\nu_L)\to\Gamma_q(\mu)\)。对 \eqref{eq:avg} 取期望，利用 \(\mathbb E[M/L]=\rho\)，令 \(L\to\infty\) 后两侧同减 \(\rho^2\)，即得 \eqref{eq:main}。
+
+\section{系数的最优性}\label{sec:sharp}
+
+对每个 \(\varepsilon\in\{-1,1\}\)，取整数 \(L,M\) 满足
+\[
+ pL-qM=\varepsilon,\qquad 0<M<L .
+\]
+由互素性，从一组解出发加上 \((q,p)\) 的整数倍，可得任意大的解。将 \(1\) 放在 \(x_i=\lfloor iL/M\rfloor\) 处，此处指标从 \(0\) 到 \(M-1\)。各距离 \(d_{i,k}\) 均为 \(kL/M\) 的向下或向上取整。由 \(pL/M=q+\varepsilon/M\)，恰有一个 \(\delta_i\) 等于 \(\varepsilon\)，其余全为零。由 \eqref{eq:residue}，余数是单个带符号的 \(2\) 的幂。对应的词中只有一个 \(1\) 或只有一个 \(0\)，故 \(\gamma=2\)。
+
+若 \(k<M\) 且 \(p\nmid k\)，则
+\[
+ \left|\frac{kL}{M}-\frac{kq}{p}\right|=\frac{k}{pM}<\frac1p .
+\]
+因 \(kq/p\) 到最近整数的距离至少为 \(1/p\)，两个比值位于同一对相邻整数之间，故 \eqref{eq:res} 中第 \(k\) 层的贡献为零。若 \(k=jp<M\)，则平均距离为 \(jq+j\varepsilon/M\)，故恰有 \(j\) 个距离等于 \(jq+\varepsilon\)，其余均等于 \(jq\)。该层贡献为
+\[
+ jh^j c_\varepsilon,\qquad
+ c_{-1}=1-\theta,\qquad c_1=\theta-1/2 .
+\]
+对 \(k\ge M\) 有 \(k\le d_{i,k}\le kL/M+1=O_{p,q}(k+1)\)。由 \(\lfloor kq/p\rfloor\ge k\)，\eqref{eq:res} 的整个尾和为 \(O_{p,q}(M\sum_{k\ge M}(k+1)2^{-k})=o(1)\)。故 \(K-B_\theta\to v c_\varepsilon\)。取两个极限中的较小值再除以 \(\gamma=2\)，即证定理~\ref{thm:cyclic} 的最优性。
+
+为使均值恰等于 \(p/q\)，取两种符号的周期各一个，按权重 \(L_\pm/(L_++L_-)\) 混合其周期测度。由 \(p(L_++L_-)=q(M_++M_-)\)，所得测度 \(\mu_*\) 的均值恰为 \(\rho\)。由 \(B_{3/4}\) 的线性和 \eqref{eq:moments} 得
+\[
+ \frac{\operatorname{Var}(\mu_*)-\operatorname{Var}(S_\rho)}
+      {\Gamma_q(\mu_*)}
+ =\frac23\,\frac{(K-B_{3/4})_++(K-B_{3/4})_-}{2+2}
+ \ \longrightarrow\ \frac v{12}.
+\]
+最后固定这两个词，各自重复 \(J\) 次，再把两段拼成一个周期，均值仍为 \(\rho\)。当 \(J\to\infty\) 时，只有两处接缝可能影响任意给定的有限词频，故周期测度弱收敛到 \(\mu_*\)。由第~\ref{sec:measures} 节，\(\Gamma_q\) 也收敛到正数 \(\Gamma_q(\mu_*)\)。对每对词先取充分大的 \(J\)，再令两个词长都趋于无穷，便证明了定理~\ref{thm:main} 在单条周期轨道上的最优性。
+
+\section{线性项以外的方差差额}\label{sec:refined-cost}
+
+即使只考虑单条周期轨道，线性项的系数也不可增大。下面进一步考察在数位变化频率为正时，方差超过该下界的部分能有多小。令
+\[
+  \Delta(\mu)=\operatorname{Var}(\mu)-\operatorname{Var}(S_\rho)
+                -\tfrac{v}{12}\Gamma_q(\mu),\qquad
+  a_q=\begin{cases}3,&q=2,\\2,&q\ge3.\end{cases}
+\]
+对 \(g>0\)，记 \(D_\rho(g)\) 为所有均值等于 \(\rho=p/q\)、\(\Gamma_q(\mu)=g\) 的不变概率测度对应的 \(\Delta(\mu)\) 的下确界。
+
+\begin{theorem}\label{thm:refined-cost}
+取 \(c_2=1/324\)，对 \(q\ge3\) 取 \(c_q=4^{-q}/360\)。存在 \(C_q>0\)，使得每个这样的测度均满足
+\(\Delta(\mu)\ge c_q g\,2^{-a_q/g}\)。对所有充分小的 \(g>0\)，满足上述约束的测度存在，并且
+\[
+ c_q g\,2^{-a_q/g}\le D_\rho(g)\le C_q g\,2^{-a_q/g}.
+\]
+\end{theorem}
+上界通过混合不变概率测度得到。在给定正数 \(g\) 时，这里没有要求测度支撑在单条周期轨道上。
+
+\subsection{相邻两次偏离的代价}
+
+先设 \(q\ge3\) 且 \(4p\le 2^q-1\)。对含 \(M>0\) 个 1 的长 \(L\) 周期词，记
+\[
+ R=K-B_{3/4}(M,L)-v\gamma/8,\qquad
+ u_i=x_i-iq/p,\qquad
+ I=\sum_{\substack{1\le i\le M,\ k\ge1,\ k\ne p\\
+                    |u_{i+k}-u_i|>1}}2^{-kq/p}.
+\]
+利用 \(x_{i+M}=x_i+L\) 将位置延拓到所有整数下标。特别地，
+\(u_{i+p}-u_i=\delta_i\)。由第~\ref{sec:cancel} 节中周期不等式的证明可得
+\begin{equation}\label{eq:refined-R}
+ R\ge b_q(G+Z_b+I)
+\end{equation}
+其中可取 \(b_q=h/40\)。事实上，扣除线性项后 \(G,Z_b\) 的系数依次为
+\[
+ \frac v8\left(1-\frac{4p}{2^q-1}\right)\ge\frac v{40}\ge\frac h{40},
+ \qquad \frac h8-\frac{v-h-h^2}{2}\ge \frac{27h}{784}>\frac h{40}.
+\]
+第一式用了 \(4p/(2^q-1)\le4/5\)。这里 \(q=3\) 时 \(p=1\)，
+且 \(q\ge4\) 时 \(4(q-1)/(2^q-1)\) 从 \(4/5\) 开始递减。
+第二式用了 \(h\le1/8\) 时 \(2(v-h-h^2)/h\le71/196\)。
+因此固定 \(q\) 后，上述常数对所有满足条件的分子均适用。
+
+若 \(p\nmid k\)，
+令 \(m=\lfloor kq/p\rfloor\)，\(z=d_{i,k}-m\)。相应的支撑直线余项为
+\(2^{-m}(2^{-z}-1+z/2)\)。对 \(I\) 中的项有 \(z\le-1\) 或 \(z\ge2\)，
+故该余项至少为 \(2^{-kq/p}/4\)。若 \(k=jp\) 且 \(j\ge2\)，则 \(|\sigma_{i,j}|\ge2\)，
+故这些项在绝对值估计之外各至少贡献 \(h^j/4\)。当 \(k=p\) 时这部分贡献已用于
+\(Z_b\) 的估计，因此在 \(I\) 中排除。
+
+设 \(Z>0\)。按从小到大的顺序列出一个周期内满足 \(\delta_i\ne0\) 的下标
+\(i_1<\cdots<i_m\)。令 \(i_{m+1}=i_1+M\)，\(d_s=i_{s+1}-i_s\)。
+除去至多 \(G+Z_b\) 对，相邻下标 \(i=i_s\) 和 \(j=i_{s+1}\) 都满足
+\(\delta_i=\delta_j\in\{-1,1\}\)。这是因为每个绝对值至少为 2 的项至多影响两对，
+其余例外必然发生变号。
+
+对这类同号单位偏离，一定有 \(u_i\ne u_j\)。若相等，则由互素性有
+\(p\mid j-i\)。按步长 \(p\) 求和会得到 \(u_j-u_i=\delta_i\)，矛盾。
+两次偏离同为 \(+1\) 或同为 \(-1\)，于是
+\[
+ \max\{|u_{j+p}-u_i|,\ |u_{i+p}-u_j|\}>1 .
+\]
+将选出的两个端点按大小排列，所得区间长度至多为 \(d_s+p\)。
+给定有序端点 \(a<b\)，忽略整体平移整数倍的 \(M\)，至多能反推出三对下标，
+即 \((a,b-p)\)、\((a-p,b)\)、\((b-p,a)\)。在 \(I\) 中补回 \(k=p\) 的项至多增加 \(hZ_b/2\)。
+因此
+\[
+ \sum_{s=1}^m 2^{-qd_s/p}+(Z-m)
+ \le (3/h)(I+hZ_b/2)+G+2Z_b\le(3/h)(I+G+Z_b).
+\]
+左边另加的 \(Z-m\) 项是长度为零的区间的权重。这样得到的 \(Z\) 个长度之和为 \(M\)。
+由凸性及 \(\gamma\le2Z\)，
+\begin{equation}\label{eq:refined-perspective}
+ R\ge \frac{b_q h}{3} Z\,2^{-qM/(pZ)}
+     \ge \frac{b_q h}{6}\gamma\,2^{-2qM/(p\gamma)} .
+\end{equation}
+约定 \(\gamma=0\) 时最后一项为零，最后这个下界也包括 \(M=0\) 和 \(Z=0\) 的情形。
+
+除以 \(L\) 后，沿用第~\ref{sec:measures} 节中对前缀周期化再取平均的做法。
+函数 \((y,z)\mapsto z\,2^{-2qy/(pz)}\) 在 \(z=0\) 处延拓为零后，在 \(y,z\ge0\) 上为凸函数。
+以各项的 \(z\) 乘原权重后再归一化，对指数函数使用凸性即可验证。
+由 Jensen 不等式、\(\mathbb E[M/L]=p/q\) 与 \(\mathbb E[\gamma/L]\to g\)，并注意
+\(\frac23\mathbb E[R/L]\to\Delta(\mu)\)，可得
+\(\Delta(\mu)\ge b_q h\,g\,2^{-2/g}/9\)。对 \(p/q=2/3\)，将每个周期词取补码后使用 \(1/3\) 的情形。
+
+\subsection{分母为二时的估计}
+
+先考察一条周期轨道，令 \(z_i=\min(t_i,1-t_i)\)，则
+\(z_{i+1}=\min(2z_i,1-2z_i)\)。采用第~\ref{sec:small} 节中定义的辅助函数 \(V\) 和 \(f\)。记
+\[
+ A=\{i:z_i<1/4\},\qquad E=\{i\in A:z_{i+1}\le13/32\},
+\]
+下标对 \(L\) 取模。计入 \(\gamma\) 的下标或在 \(A\) 中，或满足 \(z_i\ge5/12\)，
+后一情形有 \(z_{i+1}\le1/6\)、\(z_{i+2}\le1/3\)，故 \(i+1\in E\)。
+若 \(i\in A\setminus E\)，则 \(z_{i+1}>13/32\)，于是 \(z_{i+2}<3/16\)、
+\(z_{i+3}<3/8\)，故 \(i+2\in E\)。
+因此 \(\gamma\le |A|+|E|\le3|E|\)。
+
+对 \(i\in E\)，记 \(\tau_i\ge1\) 为首次返回 \(E\) 的步数。由 \(f-V+V\circ T\) 的
+分段表第一支，该差值至少为 \(\min(1/24,3|z_{i+1}-1/3|)\)。
+帐篷映射的 Lipschitz 常数为 2，且固定 \(1/3\)。
+由 \(z_{i+\tau_i}<1/4\) 可得 \(|z_{i+1}-1/3|\ge 2^{1-\tau_i}/12\)。
+故第 \(i\) 项的差值至少为 \(2^{-\tau_i}/12\)。
+若 \(E\ne\varnothing\)，则 \(\sum_{i\in E}\tau_i=L\)，
+应用 Jensen 不等式并消去辅助函数项，得
+\[
+ \frac1L\sum_i f(t_i)\ge
+ \frac{|E|}{12L}2^{-L/|E|}
+ \ge\frac{\gamma}{36L}2^{-3L/\gamma}.
+\]
+约定 \(\gamma=0\) 时最右端为零。于是该下界对 \(E\) 为空的情形也成立。
+再次对周期化前缀取平均，利用 \(\int f\,d\mu=9\Delta(\mu)\)，
+即得 \(\Delta(\mu)\ge g\,2^{-3/g}/324\)。
+
+\subsection{匹配的上界}
+
+设 \(q\ge3\)。取第~\ref{sec:sharp} 节中满足 \(pL-qM=\varepsilon=\pm1\) 的两个平衡词。
+下面证明对每个词都有 \(R=O_q(2^{-L})\)。
+记 \(P\) 为在各整点 \(m\) 处取值 \(2^{-m}\) 的分段线性插值函数。
+令 \(x=kL/M\)、\(x_0=kq/p\)，取 \(P\) 在 \(x_0\) 处沿 \(\varepsilon\) 方向的线性段，
+将其延长所得的直线记为 \(\ell_k^\varepsilon\)。由平衡性，
+\(K=M\sum_{k\ge1}P(kL/M)\)。若 \(p\nmid k\)，则
+\(\ell_k^\varepsilon\) 就是原来的支撑直线。若 \(k=jp\)，则两条直线在 \(x\) 处的值
+相减后再乘 \(M\) 得 \(j h^j/4\)。这些项之和为 \(v/4=v\gamma/8\)。因此
+\[
+ R=M\sum_{k\ge1}\big(P(kL/M)-\ell_k^\varepsilon(kL/M)\big).
+\]
+从 \(x_0\) 沿给定方向到下一个折点的距离至少为 \(1/p\)，而 \(|x-x_0|=k/(pM)\)。
+因此 \(k\le M\) 时对应的项为零。否则，越过该折点后的长度至多为
+\((k-M)/(pM)\)，沿途斜率的绝对值至多为 \(2\cdot 2^{-\min(x,x_0)}\)。由于
+\(\min(L,Mq/p)\ge L-1\)，便有
+\[
+ R\ll_q \sum_{k>M}(k-M)2^{-k\min(L/M,q/p)}\ll_q 2^{-L}.
+\]
+选择相差有界的两个长度 \(L_\pm\)，每一步同时增加 \(q\)。采用最优性证明中的混合权重，
+得 \(g=4/(L_++L_-)\) 和 \(\Delta(\mu)\ll_q g\,2^{-2/g}\)。
+
+对 \(q=2\)，取奇数 \(r\ge5\) 及 \(D=1+2^r\)。下列点构成帐篷映射的一条周期轨道，
+\[
+ z_0=\tfrac5{24}+\tfrac1{8D},\quad
+ z_1=\tfrac5{12}+\tfrac1{4D},\quad
+ z_2=\tfrac16-\tfrac1{2D},\quad
+ z_j=\tfrac13+(-1)^j 2^{j-3}/D\quad(3\le j\le r).
+\]
+事实上 \(z_r=z_0\)，且 \(3\le j<r\) 时各点都在 \((1/4,5/12)\) 中。
+对 \(0\le i<r\) 的所有 \(z_i,1-z_i\) 赋予相同的概率，所得不变概率测度的均值为 \(1/2\)。
+仅有 \(i=0,1,2\) 计入 \(g\)，且表中仅在 \(i=2\) 处差值非零，为 \(3/D\)。
+因此 \(g=3/r\) 且 \(\Delta(\mu)=g/(9D)\)。
+
+两种构造中，依次所得 \(g\) 的倒数均构成等差数列。固定均值时
+\(\Delta\) 与 \(\Gamma_q\) 均为仿射函数，且相邻两个取值间的
+\(g\,2^{-a_q/g}\) 之比有统一上界。混合相邻的测度即可在每个充分小的正数 \(g\) 处得到同阶上界。
+定理~\ref{thm:refined-cost} 得证。
+
+\section{相邻数位对的计数}\label{sec:app}
+对循环词，令 \(H=\sum_i b_ib_{i+1}\) 表示 \(11\) 出现的次数，允许重叠且计入跨越周期末尾的相邻对。记 \(D_2=\sum_i(t_{i+2}-t_i)^2\)，各和均取遍一个周期。本节在 \(q=4\) 处计算 \(\gamma\)，即统计乘以 \(15\) 后的循环数位变化次数。
+
+\begin{corollary}\label{cor:app}
+每个二进制循环词都满足最优不等式
+\[
+ H\ge D_2-\frac{L}{10}+\frac{\gamma}{300}.
+\]
+\end{corollary}
+\begin{proof}
+取 \(p=1,\ q=4,\ \theta=15/16\)。此时 \(h/(1-h)=\theta v=1/15\)，\eqref{eq:cycle} 给出
+\[
+ K\ge \frac{5M-L}{15}+\frac{\gamma}{450}.
+\]
+记 \(C_r=\sum_i t_it_{i+r}\)。代入 \(b_i=2t_i-t_{i+1}\)，得 \(K=2C_1-C_0\) 和 \(H=5C_1-2C_0-2C_2\)。故由 \eqref{eq:moments}，
+\[
+ D_2=2C_0-2C_2=H+M/2-3K/2 .
+\]
+代入即得结论。若固定其他各项而增大 \(1/300\)，则 \(K\) 的下界中 \(\gamma\) 的系数也可增大，与其最优性矛盾。
+\end{proof}
+
+等号例 \(0001\) 满足 \(H=\gamma=0\)，且 \(D_2=L/10\)。这说明仅凭该下界无法保证出现次数为正。若要将它用于 \(\sqrt2\) 等特定数，还需对相应数位序列作进一步估计。本文的结论尚不能推出 \(\sqrt2\) 的二进制展开中有无穷多个 \(11\)。
+
+\paragraph{有限核验}
+配套程序 \texttt{../checks/verify\_variance.py} 使用精确有理系数和整数比较，在 \(\theta=1/2,3/4,1\) 处检验 \eqref{eq:cycle}。对 \(2\le q\le13\) 的全部 \(57\) 个既约分数，以及长度从 \(1\) 到 \(13\) 的所有二进制词，包括两个常值词，共 \(2\,801\,322\) 次比较均通过。另取第~\ref{sec:sharp} 节构造的 \(114\) 个样本，不等式两边之差的绝对值均低于 \(2^{-32}\)。程序还核验了帐篷映射从 \(5\) 到 \(159\) 的 \(78\) 个奇周期构造，并在 \(3\le q\le13\) 的 \(616\) 组平衡词配对混合测度上检验指数型下界。这些核验只涉及有限词，上述证明不依赖计算结果。
+
+\input{refs.tex}

@@ -1,0 +1,416 @@
+\newcommand{\FT}{\mathbb T}
+\newcommand{\FR}{\mathbb R}
+\newcommand{\FLip}{\operatorname{Lip}}
+\newcommand{\Fdist}{\operatorname{dist}}
+\newcommand{\Fdim}{\dim_{\mathrm H}}
+\newcommand{\Fmu}{\mathcal M_\sigma}
+\newcommand{\Fcircle}[1]{\mathrm e(#1)}
+\newcommand{\Fcyl}[1]{[#1]}
+\newcommand{\FP}{\mathcal P}
+
+\PaperTitle{Fourier Moments and Forbidden Runs for the Doubling Map}{For a binary word repeated with period \(N\), how many Fourier moments of its orbit measure distinguish a forbidden run from all invariant measures avoiding that run? For a run of \(r\ge2\) ones, we prove that the worst-case cutoff has order \(\log N\). The lower bound gives exact moment matching. Our main estimate concerns every proper irreducible binary subshift of finite type with positive entropy. In odd Fourier coordinates through degree \(d\), the distance from the maximal-entropy vector to the boundary of the rotation set is \(\exp(-\Theta(d))\). We also construct a universal sequence of normalized trigonometric tests for infinitely many runs. Below a small multiple of \(\log N\), the set of false negatives has the Hausdorff dimension of the avoiding shift, even for tests on arbitrary time intervals.}{Doubling map, rotation sets, Fourier moments, subshifts of finite type, Hausdorff dimension}
+
+\section{Introduction}\label{sec:intro}
+
+Let \(Tt=2t\bmod 1\) on \(\FT=\FR/\mathbb Z\), and write
+\(\Fcircle{t}=\exp(2\pi i t)\). The orbit of a number reads its binary expansion one digit at a time. Cyclic shifts of a periodic word give the same orbit measure. Taking only a finite list of its Fourier coefficients can conceal further information. We study how far this restriction can go before an orbit with a forbidden word becomes indistinguishable from an invariant distribution avoiding the word.
+
+Let \(\sigma\) denote the left shift on one-sided binary sequences. We write
+\[
+ \pi_2(\omega)=\sum_{j\ge1}\omega_j2^{-j}\in[0,1].
+\]
+We take the value modulo one when using it on the circle. For a finite nonempty word \(w\) of length \(N\), put
+\[
+ \rho_w=\frac1N\sum_{j=0}^{N-1}\delta_{T^j\pi_2(w^\infty)},
+ \qquad m_k(\nu)=\int_{\FT}\Fcircle{kt}\,d\nu(t).
+\]
+The least period may divide \(N\). For a closed shift space \(X\), let \(\Fmu(X)\) be its shift-invariant probability measures and let \(\mathcal I(X)\) consist of their projections to \(\FT\). These sets include arbitrary convex mixtures.
+
+Fix \(r\ge2\). Let \(X_r\) be the shift avoiding \(1^r\), the word of \(r\) ones. Say \(w\) violates the constraint if \(w^\infty\) contains \(1^r\). For each \(N\), let \(d_r(N)\) be the least positive integer \(d\) such that for every nonconstant violating word \(w\) of length \(N\), no \(\nu\in\mathcal I(X_r)\) satisfies
+\begin{equation}\label{eq:match}
+ m_k(\rho_w)=m_k(\nu)\qquad (1\le k\le d).
+\end{equation}
+The all-ones word projects to the fixed point zero, which explains its exclusion.
+
+\begin{theorem}[Periodic separation]\label{thm:finite}
+For each fixed \(r\ge2\) there are \(0<c_r<C_r<\infty\) such that, for all sufficiently large \(N\),
+\[
+ c_r\log N\le d_r(N)\le C_r\log N .
+\]
+In the lower bound the matching measure can be a mixture of at most \(2\lceil d/2\rceil+1\) periodic orbit measures on \(X_r\), where \(d\) is the cutoff at which matching is asserted. Each of these orbits can have least period at most \(\lfloor N^{1/3}\rfloor\).
+\end{theorem}
+
+\begin{example}\label{ex:1100}
+For \(r=2\) the orbit of the word \(1100\) consists of \(j/5\) for \(1\le j\le4\). Its first two moments are both \(-1/4\), the same as those of
+\(\tfrac16\rho_0+\tfrac56\rho_{01}\). The third moments of these two measures are \(-1/4\) and \(1\), respectively. This last comparison distinguishes the displayed pair only. The script \texttt{../checks/verify\_fourier.py} verifies these identities by exact arithmetic.
+\end{example}
+
+\subsection{A geometric estimate}
+
+Invariance under \(T\) gives \(m_{2k}=m_k\). We therefore use the real coordinates
+\[
+ P_d(t)=\big(\cos(2\pi kt),\sin(2\pi kt)\big)_{\substack{1\le k\le d\\k\ {\rm odd}}},
+ \qquad a_d=2\lceil d/2\rceil .
+\]
+Define the rotation set and the rotation vector by
+\[
+ R_d(X)=\{z_d(\mu):\mu\in\Fmu(X)\}\subset\FR^{a_d},
+ \qquad z_d(\mu)=\int_X P_d\circ\pi_2\,d\mu.
+\]
+This compact convex set has the Euclidean metric in the displayed coordinates. For an irreducible subshift of finite type, let \(\mu_*\) denote its measure of maximal entropy.
+
+\begin{theorem}[Distance to the boundary]\label{thm:ball}
+Let \(X\) be a proper irreducible binary subshift of finite type with positive topological entropy. Then \(z_d(\mu_*)\) is an interior point of \(R_d(X)\) and for all sufficiently large \(d\)
+\begin{equation}\label{eq:ball}
+ e^{-Cd}\le \Fdist\big(z_d(\mu_*),\partial R_d(X)\big)\le e^{-cd}
+\end{equation}
+for constants \(C,c>0\) depending on \(X\). The interior assertion and lower bound also hold for any \(\mu\in\Fmu(X)\) giving every nonempty cylinder of length \(n\) mass at least \(e^{-C_0(n+1)}\), with \(C\) allowed to depend also on \(C_0\).
+\end{theorem}
+
+The radius in \eqref{eq:ball} turns approximate orbit averages into exact matches. We first prove a lower bound on a nonnegative representative of each supporting affine functional. Two return paths give a translation identity on a Cantor set. Interpolation extends its approximate form to a fixed real interval. Orthogonality of odd frequencies under successive doublings then bounds how small the representative can be.
+
+For a single infinite expansion, a related question asks whether sums of trigonometric polynomials can detect arbitrarily sparse violations. Section~\ref{sec:infinite} formulates a normalized class of tests whose sums are bounded below on every eventually avoiding orbit. Theorem~\ref{thm:infinite} gives the sharp order of the degree for universal detection. The obstruction persists with sliding intervals, and the counterexamples admit exact moment matches at every sufficiently long prefix.
+
+\subsection{Related work}
+
+Kucherenko and Wolf \cite{KW} characterize full-dimensional rotation sets via cohomology and identify interior vectors using equilibrium states under their thermodynamic hypotheses. See in particular Proposition~6 and Corollary~1 of their preprint. Here the ambient dimension grows with \(d\), and we estimate the distance to the boundary as a function of \(d\). Our proof allows irreducible shifts with a nontrivial period.
+
+The construction of a nonnegative representative belongs to the subaction method in ergodic optimization, surveyed in \cite{Jenkinson}. Gao and Shen \cite{GS} establish an analytic transversality theorem for inverse histories and prove a zero-entropy theorem for optimizing measures on expanding circle maps. See Theorem~1.1 of their preprint for transversality. Our two return paths play a related role on a prescribed symbolic subsystem. We require estimates uniform over a varying space of trigonometric polynomials. Reduction to odd frequencies for the doubling map also appears in Brown \cite[Section~5]{Brown}. We use a bound for the endpoint error in that reduction which is independent of the degree.
+
+Throughout, \(\log\) denotes the natural logarithm and \(\log_2\) denotes the base-two logarithm. Constants in estimates may depend on the fixed shift or on \(r\), as appropriate. Circle Lipschitz constants use the shortest-arc distance.
+
+\section{Supporting functionals and periodic data}\label{sec:support}
+
+A subshift of finite type is specified by finitely many forbidden words. We use its standard graph presentation with vertices the allowed blocks of some fixed memory length \(h\ge1\) and edges labeled by the next digit. Irreducibility makes this finite graph strongly connected. A word is called admissible if it occurs in the shift. Write \(\Fcyl{w}\) for the cylinder of sequences beginning with \(w\), relative to the shift being considered.
+
+\begin{lemma}\label{lem:closing}
+On an irreducible subshift of finite type \(X\), the set \(R_d(X)\) is the closed convex hull of its periodic vectors. Each interior point is a convex combination of at most \(a_d+1\) periodic vectors. More precisely, there are constants \(A_X,B_X>0\) such that for every integer \(n\ge1\) an interior point at distance greater than \(A_Xd^{3/2}/n\) from the boundary admits such a representation using only periods at most \(n+B_X\).
+\end{lemma}
+\begin{proof}
+Any admissible prefix of length \(n\) can be closed by a bridge of length bounded by a graph constant \(B_X\). Indeed, for \(n\ge h\) one can start at a vertex preceding the prefix and join the resulting terminal vertex back to it. The shorter words are covered by increasing the bound. Two sequences agreeing for \(n\) digits give sums of a Lipschitz circle function \(f\) over the first \(n\) shifts differing by at most
+\(\FLip(f)\sum_{j=1}^n2^{-j}\). Closing a prefix therefore changes its average by \(O_X((\FLip(f)+\|f\|_\infty)/n)\), including the bridge. For \(P_d\) the vector estimate is at most \(A_Xd^{3/2}/n\), since \(\|P_d\|_\infty\le\sqrt d\) and \(\FLip(P_d)\ll d^{3/2}\). Fix a bridge for each prefix and integrate over any invariant measure. Every point of \(R_d(X)\) is then within \(A_Xd^{3/2}/n\) of the convex hull of the periodic vectors of periods at most \(n+B_X\). Letting \(n\to\infty\) proves the closed convex hull assertion.
+
+For fixed \(n\), the maximum of every unit linear functional on this finite convex hull is within \(A_Xd^{3/2}/n\) of its maximum on \(R_d(X)\). By separation, the hull contains every interior point at distance greater than this error from the boundary. Its representation can be reduced to \(a_d+1\) terms or fewer by affine dependence. Any interior point satisfies the distance condition once \(n\) is sufficiently large.
+\end{proof}
+
+For a unit vector \(v\in\FR^{a_d}\), put
+\[
+ \alpha_v=\min_{z\in R_d(X)} v\cdot z,\qquad f(t)=v\cdot P_d(t)-\alpha_v .
+\]
+The mean-zero part of \(f\) on the circle has \(L^2\) norm \(1/\sqrt2\), with normalized Lebesgue measure. By Cauchy--Schwarz,
+\begin{equation}\label{eq:derivatives}
+ \|f\|_\infty\le 2\sqrt d,\qquad
+ \|f^{(j)}\|_\infty\le\sqrt d\,(2\pi d)^j\quad(j\ge1).
+\end{equation}
+On the symbolic space we use the distance \(2^{-m}\) for two distinct sequences of common prefix length \(m\), and write \(\tilde f=f\circ\pi_2\).
+
+\begin{lemma}\label{lem:subaction}
+There exists a function \(U\) on \(X\) such that
+\[
+ \Phi=\tilde f+U-U\circ\sigma\ge0,\qquad
+ \|U\|_\infty+\FLip(U)+\FLip(\Phi)\ll_X d^2 .
+\]
+\end{lemma}
+\begin{proof}
+Take
+\[
+ U(\omega)=\inf_{\substack{n\ge0,\ \xi\in X\\\sigma^n\xi=\omega}}
+                 \sum_{j=0}^{n-1}\tilde f(\sigma^j\xi).
+\]
+The empty sum gives \(U\le0\). Every periodic sum of \(\tilde f\) is nonnegative. Closing the prefix as in Lemma~\ref{lem:closing} gives a lower bound \(-O_X(d^2)\) for each sum in the infimum. Extending a prehistory by one step gives \(U(\sigma\omega)\le U(\omega)+\tilde f(\omega)\). If two sequences agree for \(m\ge h\) digits, they admit the same preceding words, and any two sums for the same preceding word differ by at most \(2^{-m}\FLip(\tilde f)\). For \(m<h\) use the uniform bound on \(U\). As \(\sigma\) is \(2\)-Lipschitz, these estimates prove the lemma.
+\end{proof}
+
+\section{Two return paths and an exponential bound}\label{sec:loops}
+
+\begin{proposition}\label{prop:cylinder}
+Suppose \(X\) is irreducible, of finite type and of positive entropy. There is a constant \(C_X\ge1\) such that for every \(d\ge1\) and every unit \(v\), the function \(\Phi\) of Lemma~\ref{lem:subaction} satisfies
+\[
+ \Phi\ge e^{-C_Xd}\quad\text{on an admissible cylinder of length at most } C_Xd.
+\]
+\end{proposition}
+\begin{proof}
+Write \(\eta=\max_X\Phi\). In this proof \(f\) is viewed as a periodic function on \(\FR\). Inverse branches use the real value of \(\pi_2\) in \([0,1]\). The function \(U\) always acts on sequences, so the two expansions of a dyadic point need never be identified.
+
+\medskip\noindent\textit{Return paths.}
+Positive entropy gives a vertex with two distinct outgoing labels. Follow each edge by a path back to the vertex. Repeat each loop to obtain two words of equal length \(\ell\), increasing \(\ell\) if necessary so that \(R=2^\ell\ge4\). Write \(u,w\) for the words and also for their unsigned binary values, in increasing order. Set
+\[
+ D=w-u\ge1,\qquad a=\frac{u}{R-1},\qquad F(t)=\sum_{j=0}^{\ell-1}f(2^jt).
+\]
+Let \(Y\) consist of all infinite strings of labels that can follow the chosen vertex. Then \(Y\subset X\) and both \(uY,wY\) lie in \(Y\). The word \(u^\infty\) has value \(a\).
+
+The series
+\[
+ V(t)=\sum_{j\ge1}\big(F(a+(t-a)R^{-j})-F(a)\big)
+\]
+converges locally uniformly and is \(O_X(d^2)\) on each fixed bounded interval, with the constant also depending on the interval. For \(m\ge1\), termwise differentiation yields
+\[
+ \|V^{(m)}\|_\infty\le
+ \frac{\sum_{i=0}^{\ell-1}2^{im}}{R^m-1}\|f^{(m)}\|_\infty
+ =\frac{\|f^{(m)}\|_\infty}{2^m-1}.
+\]
+Reindexing the series and summing \(\Phi\) over \(u^\infty\) give
+\begin{equation}\label{eq:V}
+ F(t)+V(t)=F(a)+V(Rt-u),\qquad 0\le F(a)\le\ell\eta .
+\end{equation}
+
+Take \(\omega\in Y\), \(t=\pi_2(\omega)\), and \(k\ge1\). The first \(k\ell\) terms of \(\tilde f\) along \(u^k\omega\) sum to
+\(kF(a)+V(t)+O_X(d^2R^{-k})\).
+Also \(U(u^k\omega)=U(u^\infty)+O_X(d^2R^{-k})\).
+Since both the corresponding sum of \(\Phi\) and \(kF(a)\) lie in \([0,k\ell\eta]\),
+\[
+ |V(t)+U(u^\infty)-U(\omega)|\le k\ell\eta+O_X(d^2R^{-k}).
+\]
+Apply this bound also to \(w\omega\) with value \(s=(t+w)/R\).
+The sum of \(\Phi\) over its first \(\ell\) shifts is \(F(s)+U(w\omega)-U(\omega)\in[0,\ell\eta]\).
+Subtracting the two approximations and using \eqref{eq:V} at \(s\) gives, for \(H(t)=V(t+D)-V(t)\),
+\begin{equation}\label{eq:translation}
+ |H(t)|\le(2k+1)\ell\eta+O_X(d^2R^{-k})\qquad(t\in\pi_2Y).
+\end{equation}
+
+\medskip\noindent\textit{Interpolation.}
+Fix \(J=[-u-2,RD+D+2]\). For \(m=2^p\), take the \(m\) nodes formed by concatenating \(p\) arbitrary blocks from \(\{u,w\}\) and then \(u^\infty\). Their values lie in \(\pi_2Y\). For a fixed node, exactly \(m/2^j\) other nodes first differ in block \(j\). Their distances from it are at least
+\[
+ D R^{-j}\left(1-\frac1{R-1}\right).
+\]
+Consequently the product of the distances to all other nodes is at least \(e^{-C_1m}\), since \(\sum_{j\ge1}j2^{-j}<\infty\). In the Lagrange formula each factor in a basis numerator is bounded by \(|J|\). Using the derivative bound on \(V\), \eqref{eq:derivatives}, \(m!\ge(m/e)^m\), and \eqref{eq:translation}, we obtain
+\begin{equation}\label{eq:interpolation}
+ \sup_J|H|
+ \le e^{C_2m}\big(k\eta+d^2R^{-k}\big)
+       +C_3\sqrt d\,(C_4d/m)^m .
+\end{equation}
+Indeed the interpolation remainder is bounded by
+\(|J|^m\|H^{(m)}\|_\infty/m!\).
+Choose \(m\) as the first power of two at least \(Ad\), with \(A>2C_4\). Next take \(k=\lceil Bd\rceil\) with \(B\log R>2AC_2+1\). Enlarging constants gives
+\begin{equation}\label{eq:interpbound}
+ \sup_J|H|\le e^{C_5d}\eta+O_X(e^{-c_1d}).
+\end{equation}
+
+\medskip\noindent\textit{Orthogonality.}
+Let \(A_0(t)=(Rt-u)\bmod D\) with values in \([0,D)\). For \(0\le t<D\), passing from \(Rt-u\) to \(A_0(t)\) takes a bounded number of translations by \(\pm D\), all inside \(J\). Thus \eqref{eq:V} implies
+\[
+ |F(t)+V(t)-V(A_0(t))|\le\ell\eta+O_X(\sup_J|H|).
+\]
+Because \(D,u\) are integers, \(A_0^it-R^it\) is an integer. Iterating \(b\) times and using periodicity of \(F\) gives
+\[
+ \left|\sum_{j=0}^{b\ell-1}f(2^jt)\right|
+ \ll_X d^2+b\big(\eta+\sup_J|H|\big)\qquad (0\le t<D).
+\]
+On \([0,1)\subseteq[0,D)\) the left side has \(L^2\) norm at least \(\sqrt{b\ell/2}\). Indeed, the nonconstant frequencies at different times have different powers of two dividing them, and each nonconstant part has squared norm \(1/2\). Taking \(b=d^6\) and using \eqref{eq:interpbound} shows that \(\eta\ge e^{-C_6d}\) for all sufficiently large \(d\). For each remaining degree, the argument applies at a fixed larger degree by padding \(v\) with zeros. This leaves \(f\), its infimum construction and \(\Phi\) unchanged.
+Finally, the Lipschitz estimate for \(\Phi\) gives \(\Phi\ge\eta/2\) on a cylinder of length \(O_X(d)\) about a maximum point. Adjusting \(C_X\) proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball}]
+Under the cylinder hypothesis, Proposition~\ref{prop:cylinder} gives
+\[
+ v\cdot z_d(\mu)-\alpha_v=\int_X\Phi\,d\mu\ge e^{-Cd}
+\]
+uniformly in unit \(v\). Intersecting the supporting half-spaces gives a closed ball of that radius centered at \(z_d(\mu)\). The Parry measure \cite{Parry} satisfies the hypothesis because the initial state probabilities and the positive transition probabilities in a finite irreducible presentation are bounded away from zero.
+
+For the upper bound, a missing word leaves an open dyadic interval disjoint from \(\pi_2X\) on the circle. In it choose a periodic point \(t_0\) of period \(l\), using the density of the grids \(j/(2^l-1)\). The trigonometric polynomial \(\cos^{2d}(\pi(t-t_0))\) is bounded by \(e^{-c_2d}\) on \(\pi_2X\) and averages at least \(1/l\) on the orbit of \(t_0\). Replace each nonzero frequency by its odd part, and collect coefficients. The resulting function \(b_0+v_d\cdot P_d\) has the same integrals on every \(T\)-invariant measure. For large \(d\) the two averages differ by at least \(1/(2l)\), and all moment vectors have norm at most \(\sqrt d\). Hence \(\|v_d\|\gg_X d^{-1/2}\). The width of \(R_d(X)\) in the unit direction of \(v_d\) is at most \(O_X(\sqrt d\,e^{-c_2d})\), proving the upper bound.
+\end{proof}
+
+\section{Separation of periodic orbits}\label{sec:periodic}
+
+The shift \(X_r\) is irreducible since a zero can join any two words. Concatenating the blocks \(00\) and \(10\) shows that its entropy is positive. Set
+\[
+ K_r=\pi_2 X_r,\qquad I_r=[1-2^{-r},1-2^{-r-1}].
+\]
+Every block of \(r\) consecutive digits in \(X_r\) contains a zero. Grouping the digits into disjoint blocks of length \(r\) shows that
+\[
+ \max K_r=1-\frac1{2^r-1}<\min I_r,
+\]
+with the maximum attained by \((1^{r-1}0)^\infty\).
+Every nonconstant violating cycle contains \(1^r0\), so at least one orbit point lies in \(I_r\). These two compact sets are separated even in the circle metric.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For the upper bound, let \(t_r\) be the midpoint of \(I_r\) and
+\(b(t)=\cos^2(\pi(t-t_r))\). Since \(I_r\) is a closed circle ball centered at \(t_r\),
+\[
+ 0<A=\max_{K_r} b<B=\min_{I_r} b.
+\]
+For a nonconstant violating word \(w\) of length \(N\),
+\[
+ \int b^d\,d\rho_w\ge B^d/N,\qquad
+ \int b^d\,d\nu\le A^d\quad(\nu\in\mathcal I(X_r)).
+\]
+As \(b^d\) has degree \(d\), \eqref{eq:match} fails whenever \(d>\log N/\log(B/A)\).
+
+For the lower bound take \(d=\lfloor c\log N\rfloor\), with \(c>0\) to be chosen. Put \(b_N=\lfloor N^{1/3}\rfloor\) and \(m=\lfloor(N-r-1)/b_N\rfloor\). Sample \(m\) independent sequences with law \(\mu_*\) on \(X_r\). For the \(i\)th sample take the vector \(Z_i\) obtained by averaging \(P_d\) over the first \(b_N\) iterates of its projection. By stationarity,
+\[
+ \mathbb E Z_i=z_d(\mu_*),\qquad
+ \mathbb E\left\|\frac1m\sum_{i=1}^m Z_i-z_d(\mu_*)\right\|^2
+ \le d/m .
+\]
+Choose a realization in which the norm is at most \(\sqrt{d/m}\). Concatenate the \(m\) prefixes of length \(b_N\), append \(1^r0\), and pad with zeros to length \(N\). Denote the resulting word by \(w\). Within each sampled block, changing the subsequent digits costs at most \(\FLip(P_d)=O(d^{3/2})\) in the vector sum, by geometric summation. The remaining \(N-mb_N\) positions cost \(O(\sqrt d\,(b_N+r+1))\), including the adjustment of the denominator. Thus
+\[
+ \left\|\int P_d\,d\rho_w-z_d(\mu_*)\right\|
+ \le\sqrt{d/m}+O\left(\frac{d^{3/2}}{b_N}
+                  +\frac{\sqrt d\,(b_N+r+1)}{N}\right).
+\]
+Choose \(cC<1/4\), with \(C\) from Theorem~\ref{thm:ball}. The error is \(o(N^{-1/4})\) while \(e^{-Cd}\ge N^{-1/4}\). Thus the vector lies inside \(R_d(X_r)\) at distance \(\gg N^{-1/4}\) from the boundary. Apply Lemma~\ref{lem:closing} with \(n=\lfloor N^{1/3}/2\rfloor\). Indeed \(d^{3/2}/n=o(N^{-1/4})\) and \(n+B_X\le\lfloor N^{1/3}\rfloor\) for large \(N\). Invariance recovers the even moments, completing \eqref{eq:match}.
+\end{proof}
+
+\section{Detecting infinitely many runs}\label{sec:infinite}
+
+Represent \(x\in[0,1)\) by its binary expansion, taking the terminating one at dyadic points. Write
+\[
+ S_{M,N}(g;x)=\sum_{n=M}^{N-1}g(T^nx),\qquad 0\le M<N.
+\]
+For \(d\ge0\) let \(\FP_d\) consist of real trigonometric polynomials of degree at most \(d\) satisfying
+\begin{equation}\label{eq:valid}
+ \|g\|_\infty+\FLip(g)\le1,\qquad
+ \int g\,d\rho_w\ge0\quad\text{whenever }w^\infty\in X_r .
+\end{equation}
+The second condition prevents a negative drift along any avoiding cycle. The first keeps the errors at the ends of a finite interval uniformly bounded.
+
+Let \(E_c\) consist of the irrational \(x\in[0,1)\) containing infinitely many occurrences of \(1^r\) for which
+\begin{equation}\label{eq:sliding}
+ \inf_{0\le M<N}\ \inf_{g\in\FP_{\lfloor c\log(N+1)\rfloor}}
+                S_{M,N}(g;x)>-\infty .
+\end{equation}
+Here \(M,N\) range over integers. Define \(E_c^0\) by imposing \(M=0\) in the infimum. Let \(\lambda=\lambda_r\in(1,2)\) be the unique solution of \(\sum_{i=1}^r\lambda^{-i}=1\).
+
+\begin{theorem}[Universal detection]\label{thm:infinite}
+For each \(r\ge2\) there are \(0<c<C\) with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There exists a sequence \(g_N\in\FP_{\lceil C\log(N+1)\rceil}\), independent of \(x\), such that for every irrational \(x\in[0,1)\),
+\[
+ x\text{ contains infinitely many }1^r
+ \quad\Longleftrightarrow\quad S_{0,N}(g_N;x)\longrightarrow-\infty .
+\]
+\item One has
+\[
+ \Fdim E_c=\Fdim E_c^0=\log_2\lambda .
+\]
+In particular, for \(r=2\) this dimension is \(\log_2((1+\sqrt5)/2)\).
+\end{enumerate}
+\end{theorem}
+
+Thus the necessary degree has order \(\log N\) in the model \eqref{eq:valid}. The lower bound allows the test and the starting time to depend on both the observed number and \(N\). The constants in the two directions need not agree.
+
+\subsection{Counting completed runs}
+
+Let \(U_N(x)\) count occurrences of \(1^r0\) starting in positions \(1,\dots,N\), including those ending past \(N\). Each maximal run of ones of length at least \(r\) produces one such word at its end. For any \(g\) satisfying \eqref{eq:valid}, a fragment of digits avoiding \(1^r\) contributes at least \(-1\) to the sum, independently of its continuation. Indeed, append a zero and repeat periodically. The appended term costs at most \(\|g\|_\infty\) and changing the continuation costs at most \(\FLip(g)\). A fragment consisting of ones also contributes at least \(-1\), since \(g(0)\ge0\) and the distances of the tails to zero sum to at most one.
+
+Cut the first \(N\) digits between the first two ones of each occurrence of \(1^r0\) contained entirely in the prefix. Every resulting piece avoids \(1^r0\) and hence consists of a fragment avoiding \(1^r\) followed by a possibly empty string of ones. It follows that
+\begin{equation}\label{eq:uppercount}
+ -S_{0,N}(g;x)\le 2(U_N(x)+1).
+\end{equation}
+In particular the sums are uniformly bounded below on eventually avoiding expansions.
+
+Choose \(0<\delta<1/4\) so that the closed \(2\delta\)-neighborhood of \(I_r\) misses \(K_r\). Let \(h\) equal one within distance \(\delta\) of \(I_r\), zero at distance at least \(2\delta\), and interpolate linearly in the distance. For \(d\ge1\) use the circle convolution
+\[
+ k_d(t)=\frac{\cos^{2d}(\pi t)}{\int_0^1\cos^{2d}(\pi s)\,ds},
+ \qquad h_d=h*k_d,\qquad
+ \epsilon_d=\int_{\Fdist(t,0)\ge\delta} k_d(t)\,dt.
+\]
+The denominator is \(\gg d^{-1/2}\), by integration within \(1/(4\sqrt d)\) of zero. Hence \(\epsilon_d\ll\sqrt d\,\cos^{2d}(\pi\delta)\). We have \(0\le h_d\le1\), \(\FLip(h_d)\le1/\delta\), \(h_d\le\epsilon_d\) on \(K_r\) and \(h_d\ge1-\epsilon_d\) on \(I_r\). Therefore
+\[
+ g^{(d)}=\frac{\epsilon_d-h_d}{1+1/\delta}\in\FP_d,\qquad
+ -S_{0,N}(g^{(d)};x)\ge
+ \frac{(1-\epsilon_d)U_N(x)-N\epsilon_d}{1+1/\delta}.
+\]
+Choose \(C\) so that \(N\epsilon_d\le1\) for all large \(N\) when \(d=\lceil C\log(N+1)\rceil\), and use \(g_N=g^{(d)}\). Together with \eqref{eq:uppercount} this gives
+\[
+ \frac{U_N(x)/2-1}{1+1/\delta}\le -S_{0,N}(g_N;x)\le2(U_N(x)+1)
+\]
+for all sufficiently large \(N\). For an irrational \(x\), infinitely many \(1^r\) occur exactly when \(U_N(x)\to\infty\). This proves part~(i).
+
+\subsection{An upper bound on dimension}
+
+For \(x\in E_c^0\) and any fixed \(d\), the test \(g^{(d)}\) is available for all sufficiently large \(N\). The preceding estimate for this fixed test implies
+\[
+ \limsup_{N\to\infty}\frac{U_N(x)}{N}\le\frac{\epsilon_d}{1-\epsilon_d}.
+\]
+Thus \(U_N(x)=o(N)\). This implication holds for every \(c>0\).
+
+Let \(A_n\) be the number of words of length \(n\) avoiding \(1^r\). By counting trailing ones, \(A_n=\sum_{i=1}^r A_{n-i}\) for \(n\ge r\), so \(A_n\ll_r\lambda^n\) by induction. The number avoiding \(1^r0\) is at most \(\sum_{i=0}^n A_i\le B\lambda^n\) for some \(B\ge1\), by separating off the final ones. For \(0<\theta<1/2\), the cuts used in \eqref{eq:uppercount} consequently bound the number of prefixes with \(U_N(x)\le\theta N\) by
+\[
+ \lambda^N\sum_{j\le\theta N}\binom Nj B^{j+1}
+ \le B\lambda^N\exp\!\big(N(H(\theta)+\theta\log B)\big),
+\]
+where \(H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta)\). The inequality follows by weighting the binomial sum by \(\theta^j(1-\theta)^{N-j}\). For each fixed threshold after which \(U_N\le\theta N\), cover by these cylinders of diameter \(2^{-N}\) and let \(N\to\infty\). Taking the countable union over thresholds and then letting \(\theta\downarrow0\) gives \(\Fdim E_c^0\le\log_2\lambda\).
+
+\section{A family of undetected expansions}\label{sec:construction}
+
+\subsection{Frequent words in the avoiding shift}
+
+Use a Markov chain with states \(i=0,\ldots,r-1\) recording the current length of the terminal run of ones. From \(i\) a zero leads to \(0\), and a one leads to \(i+1\) when \(i<r-1\). Start at state \(0\). For each permitted edge from \(i\) to \(j\) use probability \(v_j/(\lambda v_i)\), where
+\[
+ v_i=\sum_{j=1}^{r-i}\lambda^{-j}.
+\]
+These probabilities sum to one because \(v_0=1\) and \(\lambda v_i=1+v_{i+1}\) with \(v_r=0\). Every allowed prefix of length \(n\) ending in state \(i\) has probability \(v_i\lambda^{-n}\). Let \(p_0>0\) be the smallest positive transition probability. Write \(\omega\) for the output sequence and \(y=\pi_2(\omega)\).
+
+\begin{lemma}\label{lem:words}
+There exists \(\kappa>0\) such that almost surely, for all sufficiently large integers \(L\) and all \(0\le M\le4L^2\), the digits in positions \(M+1,\dots,M+L\) contain at least \(L^{3/4}\) copies of every admissible word of length at most \(\kappa\log(L+1)\).
+\end{lemma}
+\begin{proof}
+Fix a nonempty word \(w\) in the indicated range. Partition the interval into \(m=\lfloor L/(1+|w|)\rfloor\) successive full blocks of length \(1+|w|\), discarding the remainder. Conditional on the past, the probability of \(0w\) in each block is at least \(p=p_0^{1+|w|}\), since a zero resets the state. Choose \(\kappa\) sufficiently small that \(p\ge L^{-1/8}\) for all large \(L\). If \(Z\) counts the successful blocks, successive conditioning gives
+\[
+ \mathbb P(Z<L^{3/4})
+ \le e^{L^{3/4}}\mathbb E e^{-Z}
+ \le\exp\big(L^{3/4}-(1-e^{-1})pm\big).
+\]
+As \(m\gg L/\log(L+1)\), this bound is summable in \(L\) even after multiplying by the polynomial number of candidate words and positions \(M\). The first Borel--Cantelli lemma proves the claim.
+\end{proof}
+
+\subsection{Inserting runs}
+
+For each \(j\ge r+1\), set the digits at positions \(j^2,\ldots,j^2+r-1\) equal to one, leaving all others unchanged. Write \(x\) for the resulting number. Any interval of \(L\) digits meets \(O_r(1+\sqrt L)\) prescribed positions since the number of squares in an interval of length \(L+r\) is at most \(1+\sqrt{L+r}\). Every occurrence of \(1^r\) meets a prescribed position. Thus these occurrences are infinite and of zero density, ruling out eventual periodicity. In particular \(x\) is irrational. Summing the effects of the changed digits gives
+\begin{equation}\label{eq:changes}
+ \sum_{n=M}^{M+L-1}|T^nx-T^ny|\ll_r 1+\sqrt L .
+\end{equation}
+Indeed, each prescribed position in the interval contributes at most one by geometric summation, and all later positions together contribute at most one.
+
+Let \(\xi\) denote the output law of \(x\). Every binary cylinder of length \(n\) has mass at most \(2^{O_r(\sqrt n)}\lambda^{-n}\), by counting possible original prefixes. For every \(s<\log_2\lambda\) with \(s>0\), it follows that \(\xi(J)\ll_{s,r}|J|^s\) for each interval \(J\), by covering it with a bounded number of dyadic intervals of comparable size. Summing this inequality over any cover shows that a set of full \(\xi\)-measure has Hausdorff dimension at least \(\log_2\lambda\).
+
+\subsection{Interior vectors on long intervals}
+
+Take a realization as in Lemma~\ref{lem:words}. In the notation of Proposition~\ref{prop:cylinder} for \(X=X_r\), choose \(c>0\) satisfying
+\[
+ 3cC_X\le\min(\kappa,1/16).
+\]
+Suppose \(N=M+L\) and \(0\le M\le4L^2\). For large \(L\) one has \(N+1\le(L+1)^3\). Take any \(1\le d\le c\log(N+1)\) and any unit \(v\). The word in Proposition~\ref{prop:cylinder} has length at most \(\kappa\log(L+1)\), so it occurs at least \(L^{3/4}\) times inside the original interval. Sum \(\Phi\) along the original sequence and telescope \(U\) to obtain
+\[
+ S_{M,N}(f;y)\ge L^{3/4}e^{-C_Xd}-O_r(d^2),
+ \qquad f=v\cdot P_d-\alpha_v.
+\]
+By \eqref{eq:derivatives} and \eqref{eq:changes},
+\begin{equation}\label{eq:interior}
+ S_{M,N}(f;x)\ge L^{3/4}(L+1)^{-1/16}
+                    -O_r\big(d^2(1+\sqrt L)\big)\gg_r L^{11/16}.
+\end{equation}
+The estimate holds simultaneously for every unit \(v\), since Lemma~\ref{lem:words} covers all the candidate words. Hence the vector \(L^{-1}S_{M,N}(P_d;x)\), with sums taken coordinatewise, is inside \(R_d(X_r)\) at distance \(\gg_r L^{-5/16}\) from its boundary.
+
+\subsection{Uniform control of normalized tests}
+
+For \(g\in\FP_d\), write each nonzero frequency as \(k=2^a j\) with \(j\) odd. Form \(q\) by replacing \(k\) by \(j\) and summing the coefficients that now share a frequency. This preserves periodic averages. By \eqref{eq:valid} and Lemma~\ref{lem:closing}, the affine function of \(P_d\) defining \(q\) is nonnegative on \(R_d(X_r)\). It follows that \(S_{M,N}(q;x)\ge0\) in the range of \eqref{eq:interior}.
+
+Each frequency replacement shifts the time interval by \(a\) terms. Thus, uniformly in the degree and interval,
+\begin{align*}
+ |S_{M,N}(g;x)-S_{M,N}(q;x)|
+ &\le 2\sum_{k\ne0}|\widehat g(k)|\log_2|k|\\
+ &\le\frac{\|g'\|_2}{\pi}
+       \left(\sum_{k\ne0}\frac{(\log_2|k|)^2}{k^2}\right)^{1/2}
+ \ll 1 .
+\end{align*}
+Here \(\widehat g(k)=\int_0^1g(t)\Fcircle{-kt}\,dt\), and the last line uses Parseval's identity and \(\|g'\|_2\le1\). Degree zero gives only nonnegative constants.
+
+If \(M>4L^2\) and \(L\) is sufficiently large in terms of \(r\), at most one prescribed block can meet the interval, since consecutive squares there are more than \(L+r\) apart. The two unmodified pieces are avoiding, so their combined contribution is at least \(-2\), and the prescribed block contributes at least \(-r\). For bounded \(L\) the estimate \(S_{M,N}(g;x)\ge-L\) suffices. This proves \eqref{eq:sliding} almost surely for the modified expansions. As \(E_c\subset E_c^0\), the dimension bounds now prove Theorem~\ref{thm:infinite}.
+
+\section{Exact matches along infinite expansions}\label{sec:exact}
+
+\begin{corollary}\label{cor:exact}
+For \(c\) as above, there is a subset of \(E_c\) of Hausdorff dimension \(\log_2\lambda\) with the following property. Let \(w_N\) be the first \(N\) digits of any member \(x\) and \(d=\lfloor c\log(N+1)\rfloor\). For all sufficiently large \(N\), both
+\[
+ \frac1N S_{0,N}(P_d;x)\qquad\text{and}\qquad \int P_d\,d\rho_{w_N}
+\]
+are convex combinations of at most \(a_d+1\) periodic vectors from \(X_r\), each of period at most \(\lfloor N^{1/3}\rfloor\). For the second vector the matching extends to every frequency \(1\le k\le d\).
+\end{corollary}
+\begin{proof}
+Use the full-measure family giving \eqref{eq:interior} with \(M=0\). The first vector has distance \(\gg_r N^{-5/16}\) from the boundary inside \(R_d(X_r)\). Closing the prefix periodically changes the average by at most \(\FLip(P_d)/N=O(d^{3/2}/N)\). Both vectors therefore have the same lower bound on their distances to the boundary. For \(n=\lfloor N^{1/3}/2\rfloor\) one has \(d^{3/2}/n=o(N^{-5/16})\). Apply Lemma~\ref{lem:closing} separately and use invariance for the second vector.
+\end{proof}
+
+The mixing weights and cycles may depend on the prefix. For an unclosed prefix, the two endpoints can prevent exact agreement in the even frequencies. The corollary concerns the information retained by these finite lists of moments. Neither the separation theorem nor the dimension calculation determines whether a specific algebraic irrational, such as \(\sqrt2-1\), contains infinitely many \(11\).
+
+\input{refs.tex}

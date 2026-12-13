@@ -1,0 +1,16 @@
+.build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+.DS_Store
+Thumbs.db

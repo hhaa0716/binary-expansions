@@ -1,0 +1,416 @@
+\newcommand{\FT}{\mathbb T}
+\newcommand{\FR}{\mathbb R}
+\newcommand{\FLip}{\operatorname{Lip}}
+\newcommand{\Fdist}{\operatorname{dist}}
+\newcommand{\Fdim}{\dim_{\mathrm H}}
+\newcommand{\Fmu}{\mathcal M_\sigma}
+\newcommand{\Fcircle}[1]{\mathrm e(#1)}
+\newcommand{\Fcyl}[1]{[#1]}
+\newcommand{\FP}{\mathcal P}
+
+\PaperTitle{倍增映射的傅里叶矩与禁用游程}{将长为 \(N\) 的二进制词周期性重复，需要知道其轨道测度的多少阶傅里叶矩，才能将含有禁用游程的轨道与所有避开该游程的不变测度区分开来？当禁用游程为连续 \(r\ge2\) 个 1 时，我们证明最坏情形下所需的截断阶数为 \(\log N\) 量级，并通过精确匹配傅里叶矩得到下界。本文的主要估计适用于每个正熵的不可约二进制有限型真子移位。在不超过 \(d\) 阶的奇频率傅里叶坐标下，最大熵测度对应的向量到旋转集边界的距离为 \(\exp(-\Theta(d))\)。我们还构造了一列归一化的三角多项式，可统一检验给定游程是否出现无穷多次。若次数上限低于 \(\log N\) 的某个足够小的常数倍，则即便允许在任意时间区间上检验，漏检集合的豪斯多夫维数仍与避开该游程的子移位相同。}{倍增映射，旋转集，傅里叶矩，有限型子移位，豪斯多夫维数}
+
+\section{引言}\label{sec:intro}
+
+在圆周 \(\FT=\FR/\mathbb Z\) 上定义 \(Tt=2t\bmod 1\)，记
+\(\Fcircle{t}=\exp(2\pi i t)\)。一个数在倍增映射下的轨道逐位读出它的二进制展开。对周期词作循环移位，所得轨道测度保持不变。只取该测度的有限个傅里叶系数，还可能丢失更多信息。本文研究截断到何种程度时，一条含有禁词的轨道会与避开该词的某个不变分布无法区分。
+
+用 \(\sigma\) 表示单边二进制序列上的左移，记
+\[
+ \pi_2(\omega)=\sum_{j\ge1}\omega_j2^{-j}\in[0,1].
+\]
+在圆周上使用这一投影时，将其值对 1 取模。对长为 \(N\) 的非空有限词 \(w\)，令
+\[
+ \rho_w=\frac1N\sum_{j=0}^{N-1}\delta_{T^j\pi_2(w^\infty)},
+ \qquad m_k(\nu)=\int_{\FT}\Fcircle{kt}\,d\nu(t).
+\]
+最小周期可以是 \(N\) 的真因子。对于闭移位空间 \(X\)，用 \(\Fmu(X)\) 表示其上的移位不变概率测度全体，用 \(\mathcal I(X)\) 表示这些测度在 \(\FT\) 上的投影全体。这两个集合都对任意凸混合封闭。
+
+固定 \(r\ge2\)。记 \(X_r\) 为避开词 \(1^r\)（连续 \(r\) 个 1）的子移位。若 \(w^\infty\) 含有 \(1^r\)，则称 \(w\) 违反约束。对每个 \(N\)，将 \(d_r(N)\) 定义为满足下述条件的最小正整数 \(d\)。对每个长为 \(N\) 且违反约束的非常值词 \(w\)，均不存在 \(\nu\in\mathcal I(X_r)\) 使得
+\begin{equation}\label{eq:match}
+ m_k(\rho_w)=m_k(\nu)\qquad (1\le k\le d).
+\end{equation}
+这里排除全 1 词，是因为它投影到不动点零。
+
+\begin{theorem}[周期轨道的分离]\label{thm:finite}
+对每个固定的 \(r\ge2\)，存在 \(0<c_r<C_r<\infty\)，使得对所有充分大的 \(N\) 均有
+\[
+ c_r\log N\le d_r(N)\le C_r\log N .
+\]
+在下界的构造中，若精确匹配到第 \(d\) 阶，则匹配测度可取为 \(X_r\) 上至多 \(2\lceil d/2\rceil+1\) 个周期轨道测度的凸组合。每条轨道的最小周期均可取为不超过 \(\lfloor N^{1/3}\rfloor\)。
+\end{theorem}
+
+\begin{example}\label{ex:1100}
+当 \(r=2\) 时，词 \(1100\) 的轨道由 \(j/5\)（\(1\le j\le4\)）这四个点组成。其轨道测度的前两阶矩均为 \(-1/4\)，与
+\(\tfrac16\rho_0+\tfrac56\rho_{01}\) 的前两阶矩相同。两者的三阶矩分别为 \(-1/4\) 和 \(1\)。最后这一比较仅说明三阶矩能区分上述一对测度。脚本 \texttt{../checks/verify\_fourier.py} 用精确算术验证这些等式。
+\end{example}
+
+\subsection{几何估计}
+
+由 \(T\) 不变性可得 \(m_{2k}=m_k\)。因此我们采用下列实坐标
+\[
+ P_d(t)=\big(\cos(2\pi kt),\sin(2\pi kt)\big)_{\substack{1\le k\le d\\k\ {\rm odd}}},
+ \qquad a_d=2\lceil d/2\rceil .
+\]
+定义旋转集与旋转向量为
+\[
+ R_d(X)=\{z_d(\mu):\mu\in\Fmu(X)\}\subset\FR^{a_d},
+ \qquad z_d(\mu)=\int_X P_d\circ\pi_2\,d\mu.
+\]
+在此紧凸集上取上述坐标下的欧氏度量。对于不可约有限型子移位，记其最大熵测度为 \(\mu_*\)。
+
+\begin{theorem}[到边界的距离]\label{thm:ball}
+设 \(X\) 为拓扑熵为正的不可约二进制有限型真子移位。则 \(z_d(\mu_*)\) 是 \(R_d(X)\) 的内点，且对所有充分大的 \(d\) 均有
+\begin{equation}\label{eq:ball}
+ e^{-Cd}\le \Fdist\big(z_d(\mu_*),\partial R_d(X)\big)\le e^{-cd}
+\end{equation}
+其中常数 \(C,c>0\) 依赖于 \(X\)。若 \(\mu\in\Fmu(X)\) 对每个长为 \(n\) 的非空柱集都赋予至少 \(e^{-C_0(n+1)}\) 的质量，则对该测度也有内点结论与相同形式的下界，此时 \(C\) 还可依赖于 \(C_0\)。
+\end{theorem}
+
+利用 \eqref{eq:ball} 中的半径，可以从轨道平均的近似得到矩的精确匹配。我们先为每个支撑仿射泛函的非负代表建立下界。两条返回路径在一个康托集上给出平移恒等式的近似形式。通过插值，可将这一近似延拓到固定的实区间。再利用奇频率经逐次倍增后的正交性，即可限制非负代表所能达到的小量级。
+
+对于一个无限展开，还可以问三角多项式的和能否检测出任意稀疏的违规情形。第~\ref{sec:infinite} 节引入一类归一化检验，其和在每条最终避开禁词的轨道上都有下界。定理~\ref{thm:infinite} 给出实现普适检测所需次数的最优量级。即便允许滑动区间，这一障碍仍然存在，而且对所构造的反例，每个充分长的前缀都能实现矩的精确匹配。
+
+\subsection{相关工作}
+
+Kucherenko 和 Wolf \cite{KW} 通过上同调刻画满维旋转集，并在相应的热力学形式假设下利用平衡态刻画内点向量，详见其预印本中的命题~6 和推论~1。本文所考虑的环境空间维数随 \(d\) 增长，我们估计到边界的距离如何随 \(d\) 变化。证明也适用于周期大于 1 的不可约子移位。
+
+非负代表的构造沿用了遍历优化中的次作用函数方法，相关综述见 \cite{Jenkinson}。Gao 和 Shen \cite{GS} 针对逆向轨道建立了解析横截性定理，并证明了圆周膨胀映射的最优测度的零熵定理。横截性结论见其预印本中的定理~1.1。在给定的符号子系统上，本文的两条返回路径起着类似作用。这里需要对随次数变化的三角多项式空间给出一致估计。Brown \cite[第~5 节]{Brown} 也对倍增映射采用了奇频率约化。本文所用的约化端点误差界与次数无关。
+
+全文以 \(\log\) 表示自然对数，以 \(\log_2\) 表示以 2 为底的对数。估计中的常数可依具体情形依赖于固定的子移位或 \(r\)。圆周上的利普希茨常数均按最短弧长距离计算。
+
+\section{支撑泛函与周期轨道数据}\label{sec:support}
+
+有限型子移位由有限多个禁词确定。我们采用标准的图表示，顶点为固定记忆长度 \(h\ge1\) 的允许词块，边的标号为下一位数字。不可约性保证这张有限图强连通。若一个词在子移位中出现，则称其为允许词。用 \(\Fcyl{w}\) 表示所讨论的子移位中以 \(w\) 开头的序列构成的柱集。
+
+\begin{lemma}\label{lem:closing}
+对不可约有限型子移位 \(X\)，集合 \(R_d(X)\) 是周期轨道的旋转向量的闭凸包。每个内点均可表示为至多 \(a_d+1\) 个周期轨道的旋转向量的凸组合。更确切地，存在常数 \(A_X,B_X>0\)，使得对任意整数 \(n\ge1\)，到边界的距离大于 \(A_Xd^{3/2}/n\) 的内点均有上述表示，且所用周期均不超过 \(n+B_X\)。
+\end{lemma}
+\begin{proof}
+任意长为 \(n\) 的允许前缀都可接上一段长度不超过图常数 \(B_X\) 的连接词，形成闭路。事实上，当 \(n\ge h\) 时，可从读入前缀之前的某个顶点出发，再将读完前缀所得的终点连回该顶点。增大长度上界即可涵盖更短的词。若两个序列的前 \(n\) 位相同，则对圆周上的利普希茨函数 \(f\)，沿这两个序列的前 \(n\) 次移位所取的函数值之和相差至多
+\(\FLip(f)\sum_{j=1}^n2^{-j}\)。因此，将前缀闭合后，即使计入连接词，其平均值的变化也只有 \(O_X((\FLip(f)+\|f\|_\infty)/n)\)。对于 \(P_d\)，向量误差至多为 \(A_Xd^{3/2}/n\)，因为 \(\|P_d\|_\infty\le\sqrt d\)，且 \(\FLip(P_d)\ll d^{3/2}\)。为每个前缀固定一个连接词，再对任意不变测度积分。由此可知，\(R_d(X)\) 的每个点到周期不超过 \(n+B_X\) 的周期向量所张成的凸包的距离至多为 \(A_Xd^{3/2}/n\)。令 \(n\to\infty\)，即得闭凸包的结论。
+
+固定 \(n\)。任一单位线性泛函在此有限凸包上的最大值与其在 \(R_d(X)\) 上的最大值相差至多 \(A_Xd^{3/2}/n\)。由分离定理，凡到边界的距离大于这一误差的内点，都在此凸包内。利用仿射相关性可将凸组合的项数缩减至不超过 \(a_d+1\)。对于任一内点，只要 \(n\) 充分大，上述距离条件就会成立。
+\end{proof}
+
+对单位向量 \(v\in\FR^{a_d}\)，令
+\[
+ \alpha_v=\min_{z\in R_d(X)} v\cdot z,\qquad f(t)=v\cdot P_d(t)-\alpha_v .
+\]
+相对于圆周上的归一化勒贝格测度，\(f\) 的零均值部分的 \(L^2\) 范数为 \(1/\sqrt2\)。由柯西–施瓦茨不等式，
+\begin{equation}\label{eq:derivatives}
+ \|f\|_\infty\le 2\sqrt d,\qquad
+ \|f^{(j)}\|_\infty\le\sqrt d\,(2\pi d)^j\quad(j\ge1).
+\end{equation}
+在符号空间上，若两个不同序列的最长公共前缀长为 \(m\)，则取其距离为 \(2^{-m}\)。记 \(\tilde f=f\circ\pi_2\)。
+
+\begin{lemma}\label{lem:subaction}
+在 \(X\) 上存在函数 \(U\)，使得
+\[
+ \Phi=\tilde f+U-U\circ\sigma\ge0,\qquad
+ \|U\|_\infty+\FLip(U)+\FLip(\Phi)\ll_X d^2 .
+\]
+\end{lemma}
+\begin{proof}
+取
+\[
+ U(\omega)=\inf_{\substack{n\ge0,\ \xi\in X\\\sigma^n\xi=\omega}}
+                 \sum_{j=0}^{n-1}\tilde f(\sigma^j\xi).
+\]
+由空和可知 \(U\le0\)。函数 \(\tilde f\) 的每个周期和均非负。按照引理~\ref{lem:closing} 将前缀闭合，可知取下确界的每个和均有下界 \(-O_X(d^2)\)。将相应的轨道段向前延长一步，得到 \(U(\sigma\omega)\le U(\omega)+\tilde f(\omega)\)。若两个序列的前 \(m\ge h\) 位相同，则可接在它们之前的词完全相同，且对同一个前接词，两个和相差至多 \(2^{-m}\FLip(\tilde f)\)。当 \(m<h\) 时，使用 \(U\) 的一致界。由于 \(\sigma\) 是 \(2\)-利普希茨映射，引理得证。
+\end{proof}
+
+\section{两条返回路径与指数界}\label{sec:loops}
+
+\begin{proposition}\label{prop:cylinder}
+设 \(X\) 为正熵的不可约有限型子移位。存在常数 \(C_X\ge1\)，使得对任意 \(d\ge1\) 和任意单位向量 \(v\)，引理~\ref{lem:subaction} 中的函数 \(\Phi\) 满足
+\[
+ \Phi\ge e^{-C_Xd}\quad\text{在某个长度不超过 } C_Xd \text{ 的非空柱集上成立。}
+\]
+\end{proposition}
+\begin{proof}
+记 \(\eta=\max_X\Phi\)。本证明中将 \(f\) 视为 \(\FR\) 上的周期函数。取逆分支时，使用 \(\pi_2\) 在 \([0,1]\) 中的实数值。函数 \(U\) 始终作用于序列，因而无须将同一二进有理数的两种展开视为同一序列。
+
+\medskip\noindent\textit{返回路径。}
+由正熵性，存在一个顶点，其出边有两种不同的标号。沿每条出边走一步，再循某条路径返回原顶点。分别重复这两条回路，得到两个等长的词，记其长度为 \(\ell\)。必要时增大 \(\ell\)，使 \(R=2^\ell\ge4\)。按无符号二进制数值从小到大将两词记为 \(u,w\)，并用相同符号表示它们的数值。令
+\[
+ D=w-u\ge1,\qquad a=\frac{u}{R-1},\qquad F(t)=\sum_{j=0}^{\ell-1}f(2^jt).
+\]
+令 \(Y\) 为从所选顶点出发可读出的所有无穷标号序列构成的集合。则 \(Y\subset X\)，且 \(uY,wY\) 均包含于 \(Y\)。词 \(u^\infty\) 的数值为 \(a\)。
+
+级数
+\[
+ V(t)=\sum_{j\ge1}\big(F(a+(t-a)R^{-j})-F(a)\big)
+\]
+局部一致收敛，且在每个固定的有界区间上为 \(O_X(d^2)\)，其中隐含常数还可依赖于该区间。对 \(m\ge1\)，逐项求导得
+\[
+ \|V^{(m)}\|_\infty\le
+ \frac{\sum_{i=0}^{\ell-1}2^{im}}{R^m-1}\|f^{(m)}\|_\infty
+ =\frac{\|f^{(m)}\|_\infty}{2^m-1}.
+\]
+对级数作指标变换，并沿 \(u^\infty\) 的轨道对 \(\Phi\) 求和，可得
+\begin{equation}\label{eq:V}
+ F(t)+V(t)=F(a)+V(Rt-u),\qquad 0\le F(a)\le\ell\eta .
+\end{equation}
+
+取 \(\omega\in Y\)，令 \(t=\pi_2(\omega)\)，并取 \(k\ge1\)。沿 \(u^k\omega\) 的轨道，\(\tilde f\) 的前 \(k\ell\) 项之和为
+\(kF(a)+V(t)+O_X(d^2R^{-k})\)。
+此外，\(U(u^k\omega)=U(u^\infty)+O_X(d^2R^{-k})\)。
+由于对应的 \(\Phi\) 的和与 \(kF(a)\) 均在 \([0,k\ell\eta]\) 内，故
+\[
+ |V(t)+U(u^\infty)-U(\omega)|\le k\ell\eta+O_X(d^2R^{-k}).
+\]
+再将此界用于 \(w\omega\)，其数值为 \(s=(t+w)/R\)。
+沿这条轨道，\(\Phi\) 的前 \(\ell\) 项之和为 \(F(s)+U(w\omega)-U(\omega)\in[0,\ell\eta]\)。
+将两式相减，再在 \(s\) 处应用 \eqref{eq:V}，可知函数 \(H(t)=V(t+D)-V(t)\) 满足
+\begin{equation}\label{eq:translation}
+ |H(t)|\le(2k+1)\ell\eta+O_X(d^2R^{-k})\qquad(t\in\pi_2Y).
+\end{equation}
+
+\medskip\noindent\textit{插值。}
+固定 \(J=[-u-2,RD+D+2]\)。对 \(m=2^p\)，从 \(\{u,w\}\) 中任取 \(p\) 个词块依次拼接，再接上 \(u^\infty\)，共得 \(m\) 个插值节点。其数值均属于 \(\pi_2Y\)。固定一个节点，恰有 \(m/2^j\) 个其他节点与它首次相异于第 \(j\) 个词块。这些节点到它的距离至少为
+\[
+ D R^{-j}\left(1-\frac1{R-1}\right).
+\]
+由于 \(\sum_{j\ge1}j2^{-j}<\infty\)，该节点到其余所有节点的距离之积至少为 \(e^{-C_1m}\)。拉格朗日插值公式中，每个基多项式的分子各因子的绝对值均不超过 \(|J|\)。结合 \(V\) 的导数界、\eqref{eq:derivatives}、\(m!\ge(m/e)^m\) 和 \eqref{eq:translation}，得到
+\begin{equation}\label{eq:interpolation}
+ \sup_J|H|
+ \le e^{C_2m}\big(k\eta+d^2R^{-k}\big)
+       +C_3\sqrt d\,(C_4d/m)^m .
+\end{equation}
+这里用到了插值余项的上界
+\(|J|^m\|H^{(m)}\|_\infty/m!\)。
+在所有不小于 \(Ad\) 的 2 的幂中取最小者为 \(m\)，其中 \(A>2C_4\)。再取 \(k=\lceil Bd\rceil\)，其中 \(B\log R>2AC_2+1\)。适当放大常数，得到
+\begin{equation}\label{eq:interpbound}
+ \sup_J|H|\le e^{C_5d}\eta+O_X(e^{-c_1d}).
+\end{equation}
+
+\medskip\noindent\textit{正交性。}
+令 \(A_0(t)=(Rt-u)\bmod D\)，取值于 \([0,D)\)。对 \(0\le t<D\)，从 \(Rt-u\) 到 \(A_0(t)\) 只需平移若干次，每次平移 \(\pm D\)，次数有一致上界，且全程都在 \(J\) 内。因此由 \eqref{eq:V} 得
+\[
+ |F(t)+V(t)-V(A_0(t))|\le\ell\eta+O_X(\sup_J|H|).
+\]
+由于 \(D,u\) 均为整数，\(A_0^it-R^it\) 也是整数。迭代 \(b\) 次，利用 \(F\) 的周期性得
+\[
+ \left|\sum_{j=0}^{b\ell-1}f(2^jt)\right|
+ \ll_X d^2+b\big(\eta+\sup_J|H|\big)\qquad (0\le t<D).
+\]
+在 \([0,1)\subseteq[0,D)\) 上，左端的 \(L^2\) 范数至少为 \(\sqrt{b\ell/2}\)。这是因为不同时刻的非零频率所含因子 2 的重数不同，且每个非常数部分的范数平方都为 \(1/2\)。取 \(b=d^6\) 并利用 \eqref{eq:interpbound}，可知对所有充分大的 \(d\) 均有 \(\eta\ge e^{-C_6d}\)。对于余下的每个次数，在 \(v\) 末尾补零，即可在一个固定的更大次数下应用上述论证。补零不改变 \(f\)、取下确界的构造及 \(\Phi\)。
+最后，由 \(\Phi\) 的利普希茨估计，在包含某个最大值点且长度为 \(O_X(d)\) 的柱集上有 \(\Phi\ge\eta/2\)。调整 \(C_X\) 即得结论。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:ball} 的证明]
+在柱集质量假设下，命题~\ref{prop:cylinder} 给出
+\[
+ v\cdot z_d(\mu)-\alpha_v=\int_X\Phi\,d\mu\ge e^{-Cd}
+\]
+且此界对所有单位向量 \(v\) 一致成立。因此，所有支撑半空间的交包含以 \(z_d(\mu)\) 为中心、以上述下界为半径的闭球。帕里测度 \cite{Parry} 满足柱集质量假设，因为在有限不可约图表示中，初始状态概率和所有正的转移概率都有统一的正下界。
+
+为证上界，注意到缺失一个词就会在圆周上留下一个与 \(\pi_2X\) 不交的二进开区间。利用各级网格 \(j/(2^l-1)\) 的并在圆周上稠密，在此区间内取周期为 \(l\) 的点 \(t_0\)。三角多项式 \(\cos^{2d}(\pi(t-t_0))\) 在 \(\pi_2X\) 上不超过 \(e^{-c_2d}\)，而在 \(t_0\) 的轨道上的平均值至少为 \(1/l\)。将每个非零频率替换为其奇数部分并合并同类项。所得函数 \(b_0+v_d\cdot P_d\) 与原函数对任一 \(T\) 不变测度的积分相同。对充分大的 \(d\)，上述两类平均值之差至少为 \(1/(2l)\)，且所有矩向量的范数至多为 \(\sqrt d\)。因此 \(\|v_d\|\gg_X d^{-1/2}\)。沿 \(v_d\) 所确定的单位方向，\(R_d(X)\) 的宽度至多为 \(O_X(\sqrt d\,e^{-c_2d})\)，上界得证。
+\end{proof}
+
+\section{周期轨道的分离}\label{sec:periodic}
+
+子移位 \(X_r\) 不可约，因为任意两个允许词之间加一个 0 即可相连。任意拼接词块 \(00\) 和 \(10\) 可知其熵为正。令
+\[
+ K_r=\pi_2 X_r,\qquad I_r=[1-2^{-r},1-2^{-r-1}].
+\]
+在 \(X_r\) 中，任意连续 \(r\) 位中至少有一个 0。将数字依次分成互不相交的长为 \(r\) 的词块，可知
+\[
+ \max K_r=1-\frac1{2^r-1}<\min I_r,
+\]
+且最大值由 \((1^{r-1}0)^\infty\) 取得。
+每个违反约束的非常值周期序列都包含 \(1^r0\)，因而至少有一个轨道点位于 \(I_r\) 中。即便采用圆周度量，这两个紧集之间的距离仍为正。
+
+\begin{proof}[定理~\ref{thm:finite} 的证明]
+先证上界。令 \(t_r\) 为 \(I_r\) 的中点，并令
+\(b(t)=\cos^2(\pi(t-t_r))\)。由于 \(I_r\) 是圆周上以 \(t_r\) 为中心的闭球，故
+\[
+ 0<A=\max_{K_r} b<B=\min_{I_r} b.
+\]
+对于长为 \(N\) 且违反约束的非常值词 \(w\)，有
+\[
+ \int b^d\,d\rho_w\ge B^d/N,\qquad
+ \int b^d\,d\nu\le A^d\quad(\nu\in\mathcal I(X_r)).
+\]
+由于 \(b^d\) 的次数为 \(d\)，只要 \(d>\log N/\log(B/A)\)，\eqref{eq:match} 就不成立。
+
+再证下界。取 \(d=\lfloor c\log N\rfloor\)，其中 \(c>0\) 待定。令 \(b_N=\lfloor N^{1/3}\rfloor\)，\(m=\lfloor(N-r-1)/b_N\rfloor\)。在 \(X_r\) 上按分布 \(\mu_*\) 独立抽取 \(m\) 个序列。对第 \(i\) 个样本，记 \(Z_i\) 为 \(P_d\) 在该样本投影的前 \(b_N\) 个轨道点上的平均向量。由平稳性，
+\[
+ \mathbb E Z_i=z_d(\mu_*),\qquad
+ \mathbb E\left\|\frac1m\sum_{i=1}^m Z_i-z_d(\mu_*)\right\|^2
+ \le d/m .
+\]
+选取一组样本使上述范数不超过 \(\sqrt{d/m}\)。拼接这 \(m\) 个长为 \(b_N\) 的前缀，再接上 \(1^r0\)，最后补零至长度 \(N\)。记所得词为 \(w\)。对每个样本词块，改变该块之后的数字对块内向量和的影响至多为 \(\FLip(P_d)=O(d^{3/2})\)，这由几何级数求和可得。余下 \(N-mb_N\) 个位置带来的误差连同调整分母的影响共为 \(O(\sqrt d\,(b_N+r+1))\)。因此
+\[
+ \left\|\int P_d\,d\rho_w-z_d(\mu_*)\right\|
+ \le\sqrt{d/m}+O\left(\frac{d^{3/2}}{b_N}
+                  +\frac{\sqrt d\,(b_N+r+1)}{N}\right).
+\]
+要求 \(cC<1/4\)，其中 \(C\) 取自定理~\ref{thm:ball}。此时误差为 \(o(N^{-1/4})\)，而 \(e^{-Cd}\ge N^{-1/4}\)。因此该向量位于 \(R_d(X_r)\) 的内部，到边界的距离 \(\gg N^{-1/4}\)。在引理~\ref{lem:closing} 中取 \(n=\lfloor N^{1/3}/2\rfloor\) 即得所需的凸组合，因为 \(d^{3/2}/n=o(N^{-1/4})\)，且当 \(N\) 充分大时有 \(n+B_X\le\lfloor N^{1/3}\rfloor\)。再由不变性恢复偶数阶矩，即得 \eqref{eq:match}。
+\end{proof}
+
+\section{检验给定游程是否出现无穷多次}\label{sec:infinite}
+
+用二进制展开表示 \(x\in[0,1)\)，遇到二进有理数时取终止展开。记
+\[
+ S_{M,N}(g;x)=\sum_{n=M}^{N-1}g(T^nx),\qquad 0\le M<N.
+\]
+对 \(d\ge0\)，令 \(\FP_d\) 为满足下列条件且次数不超过 \(d\) 的实三角多项式全体
+\begin{equation}\label{eq:valid}
+ \|g\|_\infty+\FLip(g)\le1,\qquad
+ \int g\,d\rho_w\ge0\quad\text{对所有满足 }w^\infty\in X_r \text{ 的词成立。}
+\end{equation}
+第二个条件保证沿任一避开禁词的周期轨道求和时都不会产生负漂移。第一个条件保证有限区间两端的误差一致有界。
+
+令 \(E_c\) 为所有满足下列条件的无理数 \(x\in[0,1)\) 构成的集合，即在其展开中 \(1^r\) 出现无穷多次，且
+\begin{equation}\label{eq:sliding}
+ \inf_{0\le M<N}\ \inf_{g\in\FP_{\lfloor c\log(N+1)\rfloor}}
+                S_{M,N}(g;x)>-\infty .
+\end{equation}
+这里 \(M,N\) 取整数。在下确界中限制 \(M=0\)，所得集合记为 \(E_c^0\)。令 \(\lambda=\lambda_r\in(1,2)\) 为方程 \(\sum_{i=1}^r\lambda^{-i}=1\) 的唯一解。
+
+\begin{theorem}[普适检测]\label{thm:infinite}
+对每个 \(r\ge2\)，存在 \(0<c<C\)，满足以下两个结论。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 存在一列与 \(x\) 无关的检验函数 \(g_N\in\FP_{\lceil C\log(N+1)\rceil}\)，使得对每个无理数 \(x\in[0,1)\) 均有
+\[
+ x\text{ 的展开中 }1^r\text{ 出现无穷多次}
+ \quad\Longleftrightarrow\quad S_{0,N}(g_N;x)\longrightarrow-\infty .
+\]
+\item 漏检集合的维数满足
+\[
+ \Fdim E_c=\Fdim E_c^0=\log_2\lambda .
+\]
+特别地，当 \(r=2\) 时，该维数为 \(\log_2((1+\sqrt5)/2)\)。
+\end{enumerate}
+\end{theorem}
+
+因此，在 \eqref{eq:valid} 所定义的模型中，所需次数为 \(\log N\) 量级。下界允许检验函数和起始时刻同时依赖于被观测的数和 \(N\)。上、下界中的常数未必相同。
+
+\subsection{已结束的游程计数}
+
+令 \(U_N(x)\) 计数起始位置在 \(1,\dots,N\) 的 \(1^r0\)，其中包括结束位置超过 \(N\) 的情形。每个长度至少为 \(r\) 的极大连续 1 游程都在末端产生一个这样的词。对任意满足 \eqref{eq:valid} 的 \(g\)，每段避开 \(1^r\) 的数字对和的贡献至少为 \(-1\)，与后续数字无关。事实上，在该段末尾添一个 0 再周期重复，所添项引入的误差至多为 \(\|g\|_\infty\)，而改变后续数字引入的误差至多为 \(\FLip(g)\)。全由 1 组成的片段对和的贡献也至少为 \(-1\)，因为 \(g(0)\ge0\)，且各尾序列的投影到零的距离之和不超过 1。
+
+对完全包含在前 \(N\) 位中的每个 \(1^r0\)，在其前两个 1 之间切开。所得各段均避开 \(1^r0\)，故每段都由一段避开 \(1^r\) 的数字和其后一串可能为空的连续 1 组成。因此
+\begin{equation}\label{eq:uppercount}
+ -S_{0,N}(g;x)\le 2(U_N(x)+1).
+\end{equation}
+特别地，对每个最终避开禁词的展开，这些和都有一致下界。
+
+选取 \(0<\delta<1/4\)，使得 \(I_r\) 的闭 \(2\delta\) 邻域与 \(K_r\) 不交。令函数 \(h\) 在到 \(I_r\) 的距离不超过 \(\delta\) 处取 1，在距离至少为 \(2\delta\) 处取 0，中间按距离作线性插值。对 \(d\ge1\)，在圆周上作卷积
+\[
+ k_d(t)=\frac{\cos^{2d}(\pi t)}{\int_0^1\cos^{2d}(\pi s)\,ds},
+ \qquad h_d=h*k_d,\qquad
+ \epsilon_d=\int_{\Fdist(t,0)\ge\delta} k_d(t)\,dt.
+\]
+只考虑到零的距离不超过 \(1/(4\sqrt d)\) 的部分，即知分母 \(\gg d^{-1/2}\)。因此 \(\epsilon_d\ll\sqrt d\,\cos^{2d}(\pi\delta)\)。有 \(0\le h_d\le1\)，\(\FLip(h_d)\le1/\delta\)，且在 \(K_r\) 上有 \(h_d\le\epsilon_d\)，在 \(I_r\) 上有 \(h_d\ge1-\epsilon_d\)。故
+\[
+ g^{(d)}=\frac{\epsilon_d-h_d}{1+1/\delta}\in\FP_d,\qquad
+ -S_{0,N}(g^{(d)};x)\ge
+ \frac{(1-\epsilon_d)U_N(x)-N\epsilon_d}{1+1/\delta}.
+\]
+选取 \(C\)，使得取 \(d=\lceil C\log(N+1)\rceil\) 时，对所有充分大的 \(N\) 都有 \(N\epsilon_d\le1\)，并令 \(g_N=g^{(d)}\)。结合 \eqref{eq:uppercount}，得
+\[
+ \frac{U_N(x)/2-1}{1+1/\delta}\le -S_{0,N}(g_N;x)\le2(U_N(x)+1)
+\]
+对所有充分大的 \(N\) 成立。对无理数 \(x\)，\(1^r\) 出现无穷多次当且仅当 \(U_N(x)\to\infty\)。这就证明了第~(i) 项。
+
+\subsection{维数上界}
+
+对 \(x\in E_c^0\) 及任意固定的 \(d\)，当 \(N\) 充分大时，均可采用检验函数 \(g^{(d)}\)。将前面的估计用于这一固定检验函数，得到
+\[
+ \limsup_{N\to\infty}\frac{U_N(x)}{N}\le\frac{\epsilon_d}{1-\epsilon_d}.
+\]
+因此 \(U_N(x)=o(N)\)。这一推论对任意 \(c>0\) 均成立。
+
+记 \(A_n\) 为长为 \(n\) 且避开 \(1^r\) 的词数。按末尾连续 1 的个数分类，得 \(A_n=\sum_{i=1}^r A_{n-i}\)（\(n\ge r\)），由归纳法可知 \(A_n\ll_r\lambda^n\)。将末尾的连续 1 分离出来，可知避开 \(1^r0\) 的词数至多为 \(\sum_{i=0}^n A_i\le B\lambda^n\)，其中 \(B\ge1\)。对 \(0<\theta<1/2\)，采用推导 \eqref{eq:uppercount} 时的切分方法，可知满足 \(U_N(x)\le\theta N\) 的展开所对应的前缀数至多为
+\[
+ \lambda^N\sum_{j\le\theta N}\binom Nj B^{j+1}
+ \le B\lambda^N\exp\!\big(N(H(\theta)+\theta\log B)\big),
+\]
+其中 \(H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta)\)。在二项式和中引入权重 \(\theta^j(1-\theta)^{N-j}\) 即得上式。固定一个阈值，对超过该阈值后始终满足 \(U_N\le\theta N\) 的展开，用上述直径为 \(2^{-N}\) 的柱集覆盖，再令 \(N\to\infty\)。对所有整数阈值取可数并，最后令 \(\theta\downarrow0\)，得到 \(\Fdim E_c^0\le\log_2\lambda\)。
+
+\section{一族未被检出的展开}\label{sec:construction}
+
+\subsection{避开禁词的子移位中频繁出现的词}
+
+构造一条马尔可夫链，用状态 \(i=0,\ldots,r-1\) 记录当前末尾连续 1 的个数。从状态 \(i\) 出发，读到 0 时转至状态 \(0\)，当 \(i<r-1\) 时还可读入 1 并转至 \(i+1\)。从状态 \(0\) 开始。对每条从 \(i\) 到 \(j\) 的允许边，取转移概率 \(v_j/(\lambda v_i)\)，其中
+\[
+ v_i=\sum_{j=1}^{r-i}\lambda^{-j}.
+\]
+这些概率之和为 1，因为 \(v_0=1\)，且 \(\lambda v_i=1+v_{i+1}\)，其中 \(v_r=0\)。每个长度为 \(n\)、终止于状态 \(i\) 的允许前缀的概率均为 \(v_i\lambda^{-n}\)。记最小的正转移概率为 \(p_0>0\)，输出序列为 \(\omega\)，并令 \(y=\pi_2(\omega)\)。
+
+\begin{lemma}\label{lem:words}
+存在 \(\kappa>0\)，使得下述结论几乎必然成立。对所有充分大的整数 \(L\) 和所有 \(0\le M\le4L^2\)，在第 \(M+1,\dots,M+L\) 位中，每个长度不超过 \(\kappa\log(L+1)\) 的允许词都至少出现 \(L^{3/4}\) 次。
+\end{lemma}
+\begin{proof}
+固定满足上述长度限制的非空允许词 \(w\)。将区间依次分成 \(m=\lfloor L/(1+|w|)\rfloor\) 个长度为 \(1+|w|\) 的完整词块，舍去余下的部分。给定过去的输出，每个词块恰为 \(0w\) 的条件概率至少为 \(p=p_0^{1+|w|}\)，因为读入 0 即可使状态归零。取 \(\kappa\) 充分小，使得对所有充分大的 \(L\) 均有 \(p\ge L^{-1/8}\)。若 \(Z\) 为成功的词块数，逐次取条件期望可得
+\[
+ \mathbb P(Z<L^{3/4})
+ \le e^{L^{3/4}}\mathbb E e^{-Z}
+ \le\exp\big(L^{3/4}-(1-e^{-1})pm\big).
+\]
+因 \(m\gg L/\log(L+1)\)，而候选词及起始位置 \(M\) 的数目至多按多项式增长，故上界即使乘以这些数目后，对 \(L\) 求和仍然收敛。由第一博雷尔–康泰利引理即得结论。
+\end{proof}
+
+\subsection{插入游程}
+
+对每个 \(j\ge r+1\)，将第 \(j^2,\ldots,j^2+r-1\) 位均置为 1，其他数字保持不变。记所得数为 \(x\)。任意长为 \(L\) 的数字区间至多包含 \(O_r(1+\sqrt L)\) 个指定位置，因为长度为 \(L+r\) 的区间中至多有 \(1+\sqrt{L+r}\) 个平方数。每个 \(1^r\) 都至少包含一个指定位置。因此这样的词出现无穷多次且密度为零，排除了最终周期性。特别地，\(x\) 为无理数。对各位数字的改动所造成的影响求和，得
+\begin{equation}\label{eq:changes}
+ \sum_{n=M}^{M+L-1}|T^nx-T^ny|\ll_r 1+\sqrt L .
+\end{equation}
+事实上，由几何级数求和可知，区间内每个指定位置的贡献至多为 1，区间之后所有位置的总贡献也至多为 1。
+
+记 \(x\) 的分布为 \(\xi\)。通过计算可能的原始前缀数可知，每个长为 \(n\) 的二进制柱集的质量至多为 \(2^{O_r(\sqrt n)}\lambda^{-n}\)。对每个满足 \(s<\log_2\lambda\) 且 \(s>0\) 的指数，可得任意区间 \(J\) 都满足 \(\xi(J)\ll_{s,r}|J|^s\)。为此只需用长度与之相当、个数一致有界的二进区间覆盖该区间。对任意覆盖中的各个区间将此不等式求和，即知每个 \(\xi\) 满测度集的豪斯多夫维数都至少为 \(\log_2\lambda\)。
+
+\subsection{长区间上的内点向量}
+
+取满足引理~\ref{lem:words} 结论的一个样本。在命题~\ref{prop:cylinder} 中取 \(X=X_r\)，沿用其中记号，选取 \(c>0\) 满足
+\[
+ 3cC_X\le\min(\kappa,1/16).
+\]
+设 \(N=M+L\) 且 \(0\le M\le4L^2\)。当 \(L\) 充分大时，有 \(N+1\le(L+1)^3\)。任取 \(1\le d\le c\log(N+1)\) 和单位向量 \(v\)。命题~\ref{prop:cylinder} 给出的词长至多为 \(\kappa\log(L+1)\)，故该词在改动前的相应区间中至少出现 \(L^{3/4}\) 次。沿原序列对 \(\Phi\) 求和，利用含 \(U\) 的各项相消得
+\[
+ S_{M,N}(f;y)\ge L^{3/4}e^{-C_Xd}-O_r(d^2),
+ \qquad f=v\cdot P_d-\alpha_v.
+\]
+由 \eqref{eq:derivatives} 和 \eqref{eq:changes} 得
+\begin{equation}\label{eq:interior}
+ S_{M,N}(f;x)\ge L^{3/4}(L+1)^{-1/16}
+                    -O_r\big(d^2(1+\sqrt L)\big)\gg_r L^{11/16}.
+\end{equation}
+由于引理~\ref{lem:words} 涵盖所有候选词，此估计对每个单位向量 \(v\) 同时成立。因此，逐坐标求和得到的向量 \(L^{-1}S_{M,N}(P_d;x)\) 位于 \(R_d(X_r)\) 的内部，到边界的距离 \(\gg_r L^{-5/16}\)。
+
+\subsection{归一化检验的一致控制}
+
+对 \(g\in\FP_d\)，将每个非零频率写成 \(k=2^a j\)，其中 \(j\) 为奇数。将 \(k\) 替换为 \(j\) 并合并同频率的系数，得到 \(q\)。这一操作保持周期平均不变。由 \eqref{eq:valid} 和引理~\ref{lem:closing}，将 \(q\) 写成 \(P_d\) 的仿射函数后，该仿射函数在 \(R_d(X_r)\) 上非负。因此，在 \eqref{eq:interior} 的适用范围内有 \(S_{M,N}(q;x)\ge0\)。
+
+每次频率替换都相当于将求和的时间区间平移 \(a\) 项。因此，对所有次数和区间一致地有
+\begin{align*}
+ |S_{M,N}(g;x)-S_{M,N}(q;x)|
+ &\le 2\sum_{k\ne0}|\widehat g(k)|\log_2|k|\\
+ &\le\frac{\|g'\|_2}{\pi}
+       \left(\sum_{k\ne0}\frac{(\log_2|k|)^2}{k^2}\right)^{1/2}
+ \ll 1 .
+\end{align*}
+这里 \(\widehat g(k)=\int_0^1g(t)\Fcircle{-kt}\,dt\)，最后一行用到帕塞瓦尔恒等式及 \(\|g'\|_2\le1\)。当次数为零时，检验函数只能是非负常数。
+
+若 \(M>4L^2\)，且 \(L\) 相对于 \(r\) 充分大，则至多有一个指定词块与该区间相交，因为这一带相邻平方数的间隔超过 \(L+r\)。两侧未受改动的片段均避开禁词，其贡献之和至少为 \(-2\)，指定词块的贡献至少为 \(-r\)。当 \(L\) 有界时，估计 \(S_{M,N}(g;x)\ge-L\) 已经足够。这就证明了对改动后的展开，\eqref{eq:sliding} 几乎必然成立。由于 \(E_c\subset E_c^0\)，综合维数的上、下界即得定理~\ref{thm:infinite}。
+
+\section{无穷展开的逐前缀精确匹配}\label{sec:exact}
+
+\begin{corollary}\label{cor:exact}
+取上述 \(c\)。集合 \(E_c\) 有一个豪斯多夫维数为 \(\log_2\lambda\) 的子集，满足以下性质。对其中任意元素 \(x\)，令 \(w_N\) 为其展开的前 \(N\) 位，取 \(d=\lfloor c\log(N+1)\rfloor\)。对所有充分大的 \(N\)，两个向量
+\[
+ \frac1N S_{0,N}(P_d;x)\qquad\text{和}\qquad \int P_d\,d\rho_{w_N}
+\]
+均可表示为 \(X_r\) 上至多 \(a_d+1\) 个周期向量的凸组合，且各周期均不超过 \(\lfloor N^{1/3}\rfloor\)。对第二个向量，匹配还可扩展到每个频率 \(1\le k\le d\)。
+\end{corollary}
+\begin{proof}
+在 \eqref{eq:interior} 中取 \(M=0\)，考虑使该式成立的满测度集合。第一个向量位于 \(R_d(X_r)\) 的内部，到边界的距离 \(\gg_r N^{-5/16}\)。将前缀周期重复对平均向量的影响至多为 \(\FLip(P_d)/N=O(d^{3/2}/N)\)。因此两个向量到边界的距离都满足同一量级的下界。取 \(n=\lfloor N^{1/3}/2\rfloor\)，则 \(d^{3/2}/n=o(N^{-5/16})\)。对二者分别应用引理~\ref{lem:closing}，再对第二个向量利用不变性，即得结论。
+\end{proof}
+
+凸组合的权重和周期轨道均可依赖于前缀。对于未作周期闭合的前缀，两端的影响可能使偶数阶矩无法精确匹配。上述推论刻画了这类有限矩序列所保留的信息。周期轨道的分离定理和维数计算都无法判定某个具体的代数无理数（例如 \(\sqrt2-1\)）的展开中是否有无穷多个 \(11\)。
+
+\input{refs.tex}

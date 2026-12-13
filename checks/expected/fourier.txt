@@ -1,0 +1,8 @@
+k=1   orbit(1100)=-1/4   mixture=-1/4
+k=2   orbit(1100)=-1/4   mixture=-1/4
+k=3   orbit(1100)=-1/4   mixture=1
+r=2   words=8166   violating=7338   avoiding=828
+r=3   words=8166   violating=4896   avoiding=3270
+r=4   words=8166   violating=2714   avoiding=5452
+r=5   words=8166   violating=1398   avoiding=6768
+All finite checks passed.
