@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exact checks for the example and the cylinder bounds in Paper 02.
 
 No complex floating-point arithmetic is needed. The example is evaluated at

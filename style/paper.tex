@@ -1,3 +1,4 @@
+% SPDX-License-Identifier: MIT
 % Compile from the paper directory with XeLaTeX.
 \input{../style/metadata.tex}
 \usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9.3mm,footskip=12mm]{geometry}
@@ -67,7 +68,11 @@
 \fancyhead[L]{\HeaderText\textcolor{Accent}{\bfseries\LocalText{BINARY EXPANSIONS}{二进制展开}}\quad \textcolor{Quiet}{/}\quad 0\PaperID}
 \fancyhead[R]{\HeaderText\PaperTopic}
 \fancyfoot[L]{\HeaderText\LocalText{Research manuscript}{研究稿}\quad v\EditionVersion\quad\textcolor{Quiet}{/}\quad\EditionDate}
-\fancyfoot[R]{\HeaderText\textbf{\thepage}}
+\fancyfoot[R]{\HeaderText
+  \href{https://github.com/hhaa0716/binary-expansions}{github.com/hhaa0716/binary-expansions}%
+  \quad\textcolor{Quiet}{/}\quad
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}%
+  \hspace{6mm}\textbf{\thepage}}
 \titleformat{\section}{\color{Ink}\sffamily\bfseries\fontsize{15}{19}\selectfont}{\textcolor{Accent}{\thesection}}{.68em}{}
 \titleformat{\subsection}{\color{Accent}\sffamily\bfseries\fontsize{12}{16}\selectfont}{\thesubsection}{.65em}{}
 \titleformat{\subsubsection}{\color{Ink}\sffamily\bfseries\normalsize}{\thesubsubsection}{.6em}{}

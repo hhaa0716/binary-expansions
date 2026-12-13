@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Check bilingual source structure and compare finite calculations to their logs."""
 
 import re

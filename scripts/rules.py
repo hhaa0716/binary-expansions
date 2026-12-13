@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Draw the running rules as a lightweight vector underlay."""
 
 from pathlib import Path

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exact checks for the cyclic inequality in Paper 03. Python 3.10+, no third-party modules."""
 
 from fractions import Fraction as F

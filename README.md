@@ -2,6 +2,8 @@
 
 English · [中文](README.zh-CN.md)　|　Research manuscripts v1.0　|　2026-12-13
 
+Papers [CC BY 4.0](LICENSE-CC-BY-4.0) · Code [MIT](LICENSE-MIT)
+
 Which finite words recur in a real number's binary expansion, and how much can its defining formula tell us about them? These three self-contained manuscripts study digit counts after taking powers, the information in Fourier moments of doubling orbits, and minimum variance at a prescribed mean.
 
 | No. | Manuscript | English | Chinese | Source |
@@ -80,4 +82,21 @@ To build just the Chinese version of Paper 02, run `python scripts/build.py --pa
 
 ## Edition note
 
-These unsigned research manuscripts have not undergone external peer review. Priority has not been established. AI tools assisted the mathematical exploration, drafting, translation and verification. No license is specified.
+These unsigned research manuscripts have not undergone external peer review. Priority has not been established. AI tools assisted the mathematical exploration, drafting, translation and verification.
+
+## Licensing
+
+Each license applies to the files listed below.
+
+| Materials | License |
+| --- | --- |
+| Papers in `01-powers/`, `02-fourier/` and `03-variance/`, including PDFs, LaTeX sources and bibliographies, both READMEs and the sample outputs in `checks/expected/` | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0) |
+| Verification programs in `checks/*.py`, build tools in `scripts/`, shared templates in `style/` and project configuration files | [MIT](LICENSE-MIT) |
+
+**Attribution for the papers.** The manuscripts have no personal byline. When sharing a paper or an adaptation, credit the project, link to the source and license, and identify any changes. Keep existing notices and indications of earlier changes. An example for an unchanged copy of Paper 01 follows.
+
+> *Binary Block Counts in Powers of Lacunary Series*, [binary-expansions](https://github.com/hhaa0716/binary-expansions/tree/main/01-powers), v1.0. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unmodified.
+
+For copies or substantial portions of the software, retain the copyright and permission notices in [LICENSE-MIT](LICENSE-MIT).
+
+The licenses cover only rights the project can grant. Third-party material, including embedded fonts and works cited in the papers, remains subject to its own terms. No exclusive rights are claimed over mathematical facts, concepts or methods.

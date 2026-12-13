@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Certified sparse counts of the leading N binary digits of K^3 and F^3.
 
 K = sum_{j>=1} 2^(-2^j), F = sum_{j>=2} 2^(-F_j), F_1 = F_2 = 1.

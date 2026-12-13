@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build the manuscripts with XeLaTeX and embed any missing Fandol text maps."""
 
 import argparse
