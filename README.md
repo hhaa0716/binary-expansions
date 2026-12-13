@@ -42,14 +42,14 @@ Theorem 1.3 establishes the exponential boundary-distance estimate behind this r
 
 ### 03　How much variance remains above the minimum?
 
-Let $\mu$ be a doubling-invariant probability of reduced rational mean $\rho=p/q\in(0,1)$, with the endpoint convention in the paper. Let $S_\rho$ be the corresponding balanced periodic measure. For $t$ distributed according to $\mu$, write $g$ for the probability that the first two binary digits of the fractional part $\{(2^q-1)t\}$ differ. Extending [Jenkinson's minimum-variance result](https://doi.org/10.4310/MRL.2008.v15.n5.a6), Theorem 1.1 gives
+Let $\mu$ be a doubling-invariant probability of reduced rational mean $\rho=p/q\in(0,1)$, with the endpoint convention in the paper. Let $S_\rho$ be the corresponding balanced periodic measure. For $t$ distributed according to $\mu$, write $g$ for the probability that the first two binary digits of the fractional part $\lbrace(2^q-1)t\rbrace$ differ. Extending [Jenkinson's minimum-variance result](https://doi.org/10.4310/MRL.2008.v15.n5.a6), Theorem 1.1 gives
 
 $$
-\operatorname{Var}(\mu)-\operatorname{Var}(S_\rho)
-\ge \frac{2^q}{12(2^q-1)^2}\,g .
+\mathrm{Var}(\mu)-\mathrm{Var}(S_\rho)
+\ge \frac{2^q g}{12(2^q-1)^2}.
 $$
 
-The coefficient is optimal even for single periodic orbits of mean exactly $p/q$. Theorem 8.1 fixes $g$ as well and takes the infimum over all invariant probabilities satisfying the constraints. As $g$ decreases to zero, the least excess above the linear bound has order $g\,2^{-a_q/g}$, where $a_2=3$ and $a_q=2$ for $q\ge3$. The matching upper bound uses mixtures. Corollary 9.1 applies the periodic inequality to counts of `11`.
+The coefficient is optimal even for single periodic orbits of mean exactly $p/q$. Theorem 8.1 fixes $g$ as well and takes the infimum over all invariant probabilities satisfying the constraints. As $g$ decreases to zero, the least excess above the linear bound has order $g\cdot 2^{-a_q/g}$, where $a_2=3$ and $a_q=2$ for $q\ge3$. The matching upper bound uses mixtures. Corollary 9.1 applies the periodic inequality to counts of `11`.
 
 ## Reproduce the checks
 
